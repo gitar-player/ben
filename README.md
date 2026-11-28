@@ -173,6 +173,9 @@ describes (endpoints in [README-api.md](README-api.md)).
 3. Choose a `.pbn` or `.lin` file, pick a board from the list, then **Play hand**.
    **Pause**/**Resume**, **Step** (one call or card at a time) and **Restart** control the deal;
    **Pace** sets the delay between actions and **Scoring** sends `tournament=mp` or `imps`.
+   Once **Play hand** starts, the settings fold away to one row - the play buttons, the progress
+   line, and what is being played ("Board 1 · Closed room · You: East") - so the table moves up.
+   **Settings** opens them again mid-deal; they come back by themselves when the deal ends.
 4. To play a seat yourself, pick it under **You play** (default **None**: BEN plays all four).
    Changing it starts the board again; `?seat=S` in the URL sets it too.
 
@@ -186,7 +189,9 @@ With a seat of your own:
 - When it is your call the bidding box appears (level, then strain; **Hint** shows what BEN
   would call and what it considered; **Choice** lists every call open to you with what it would
   show in BEN's bidding system - name, shape and points, alerts flagged - from `/bids`, and
-  clicking one makes it). Your call is explained through `/explain` like BEN's.
+  clicking one makes it. Both dialogs leave the table undimmed and can be dragged off your
+  cards by their title bar; they reopen where you left them, and a double-click on the title bar
+  puts them back in the middle). Your call is explained through `/explain` like BEN's.
 - When it is your card, click it. If you declare you also play dummy's cards. If your partner
   declares, you play the hand for them - declarer's cards and your own as dummy - as on BBO with
   a robot partner, and partner's hand is shown from the end of the auction.
@@ -271,6 +276,25 @@ The code: `allwyn.dealfile.js` (PBN/LIN reading), `allwyn.api.js` (the API clien
 rules, scoring and `DealRunner`, which plays the deal and reports it as the gameserver's
 messages so `allwyn.state.js` and `allwyn.render.js` are reused unchanged), and
 `allwyn.apimain.js` (the page wiring), with `allwyn-api.css` on top of `allwyn.css`.
+
+#### Turning a screenshot into a .lin: `scripts/image2lin.py`
+
+Give it a picture of a deal - a BBO table screenshot, or any diagram of the four hands - and it
+writes a `.lin` that `allwyn-api.html` (and BBO's handviewer) can load:
+
+```bash
+pip install anthropic                     # once; reading images uses the Claude API
+export ANTHROPIC_API_KEY=...              # your API key
+python scripts/image2lin.py table.png -o Boards/Allwyn/table.lin
+```
+
+Claude reads the image (board, dealer, vulnerability, names, the four hands, the auction) as
+structured JSON; the script then checks it - 13 cards a hand, 52 different cards, a legal
+auction - before writing anything, and prints the deal so it can be compared with the picture.
+A misread is refused with the reason ("SK is in both E and S"); `--json-out deal.json` saves
+what was read, to fix by hand and write with `--json deal.json` (no API call). One hand may be
+missing - it is worked out - and dealer and vulnerability follow from the board number when
+the picture doesn't show them.
 
 #### Starting it automatically at login (macOS)
 

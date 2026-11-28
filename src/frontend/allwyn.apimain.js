@@ -291,6 +291,7 @@ function loadBoard() {
     ui.compareDecisions.replaceChildren();
 
     runner.step();     // 'start' is synchronous: deals the cards, asks nothing
+    collapseSettings(false);   // a new board, room, seat or a restart: settings shown
     promptIfYourTurn();
     paintControls();
 }
@@ -313,8 +314,50 @@ for (const input of [ui.api, ui.tournament]) {
 ui.play.addEventListener('click', () => {
     if (!runner || runner.done) return;
     running = !running;
+    if (running) collapseSettings(true);
     paintControls();
     if (running && !driving) drive();
+});
+
+/* ------------------------------------------------- settings fold away in play */
+
+const controlsPanel = $('#controls');
+const settingsButton = $('#settings-button');
+const controlsSummary = $('#controls-summary');
+
+/**
+ * Fold the settings away while a deal is played - leaving the play buttons,
+ * the progress line and a summary of what is being played - or bring them
+ * back. They come back by themselves when the deal ends, and on Settings.
+ */
+function collapseSettings(collapse) {
+    controlsPanel?.classList.toggle('collapsed', collapse);
+    document.body.classList.toggle('playing', collapse);
+    if (settingsButton) {
+        // Folded: "Settings" brings them back. Opened mid-deal: "Hide
+        // settings" folds them again. Between deals there is nothing to hide.
+        const midDeal = Boolean(runner && !runner.done && runner.auction.length);
+        settingsButton.hidden = !collapse && !midDeal;
+        settingsButton.textContent = collapse ? 'Settings' : 'Hide settings';
+        settingsButton.setAttribute('aria-expanded', String(!collapse));
+    }
+    if (controlsSummary) controlsSummary.textContent = collapse ? playSummary() : '';
+}
+
+/** "Board 1 · Closed room · You: East", or "... · BEN plays all four". */
+function playSummary() {
+    const table = runner?.board;
+    if (!table) return '';
+    const seat = humanSeat();
+    return [
+        currentGroup?.label ?? table.label,
+        table.room,
+        seat < 0 ? 'BEN plays all four' : `You: ${SEAT_NAMES[seat]}`,
+    ].filter(Boolean).join(' \u00b7 ');
+}
+
+settingsButton?.addEventListener('click', () => {
+    collapseSettings(!controlsPanel.classList.contains('collapsed'));
 });
 
 ui.step.addEventListener('click', () => {
@@ -356,7 +399,10 @@ async function drive() {
             if (!runner?.turn?.human || runner.done) running = false;
             promptIfYourTurn();
             paintControls();
-            if (runner?.done && !dealEndHandled) onDealEnd();
+            if (runner?.done && !dealEndHandled) {
+                collapseSettings(false);         // ready to pick the next board
+                onDealEnd();
+            }
         }
     }
 }
@@ -1205,6 +1251,74 @@ function fillDebugDetail(details, entry) {
     else if (entry.status === 'pending') box.append(heading('Response'), pre('waiting...'));
     details.appendChild(box);
 }
+
+/* -------------------------------------------------------- draggable dialogs */
+
+/**
+ * Let a dialog be moved by its title bar, so it can be dragged off your
+ * cards. Where it was left is remembered, per dialog, for the next time it
+ * opens - and pulled back on screen if the window has since got smaller.
+ */
+function makeDraggable(dialog) {
+    const handle = dialog?.querySelector('h2');
+    if (!handle) return;
+    dialog.classList.add('draggable');
+    const key = `allwyn.dialogPos.${dialog.id}`;
+
+    const place = (left, top) => {
+        const rect = dialog.getBoundingClientRect();
+        // Keep it all on screen - its buttons included - wherever it fits;
+        // when it is bigger than the window, keep its title bar reachable.
+        const x = Math.max(0, Math.min(left, window.innerWidth - rect.width));
+        const y = Math.max(0, Math.min(top, window.innerHeight - Math.min(rect.height, window.innerHeight)));
+        dialog.style.margin = '0';
+        dialog.style.inset = 'auto';
+        dialog.style.left = `${x}px`;
+        dialog.style.top = `${y}px`;
+        return { x, y };
+    };
+
+    // Opening: put it back where it was last left, if anywhere.
+    const open = dialog.showModal.bind(dialog);
+    dialog.showModal = () => {
+        open();
+        let saved = null;
+        try { saved = JSON.parse(localStorage.getItem(key) || 'null'); } catch (_) { /* none */ }
+        if (saved && Number.isFinite(saved.x) && Number.isFinite(saved.y)) place(saved.x, saved.y);
+    };
+
+    let start = null;
+    handle.addEventListener('pointerdown', (event) => {
+        if (event.button !== 0) return;
+        const rect = dialog.getBoundingClientRect();
+        start = { dx: event.clientX - rect.left, dy: event.clientY - rect.top };
+        try { handle.setPointerCapture(event.pointerId); } catch (_) { /* moves still reach the handle */ }
+        dialog.classList.add('dragging');
+        event.preventDefault();
+    });
+    handle.addEventListener('pointermove', (event) => {
+        if (!start) return;
+        place(event.clientX - start.dx, event.clientY - start.dy);
+    });
+    const finish = (event) => {
+        if (!start) return;
+        start = null;
+        dialog.classList.remove('dragging');
+        try { handle.releasePointerCapture(event.pointerId); } catch (_) { /* was not captured */ }
+        const rect = dialog.getBoundingClientRect();
+        try { localStorage.setItem(key, JSON.stringify({ x: rect.left, y: rect.top })); } catch (_) { /* this visit only */ }
+    };
+    handle.addEventListener('pointerup', finish);
+    handle.addEventListener('pointercancel', finish);
+    // Double-click the title bar to put it back in the middle.
+    handle.addEventListener('dblclick', () => {
+        dialog.style.margin = dialog.style.inset = dialog.style.left = dialog.style.top = '';
+        try { localStorage.removeItem(key); } catch (_) { /* nothing kept */ }
+    });
+}
+
+makeDraggable($('#choice-dialog'));
+makeDraggable($('#hint-dialog'));
 
 /* ------------------------------------------------------------ your turn */
 

@@ -52,6 +52,26 @@
 #bidding[hidden] { display: none; }
 #bidding-calls .alert { display: none; }
 
+/* Once play starts the settings fold away to one row: the play buttons, the
+   progress line, what is being played, and a Settings button to get them back. */
+#controls.collapsed { padding-block: var(--space-2); }
+#controls.collapsed .controls-row:not(.controls-buttons) { display: none; }
+.controls-summary {
+    display: none;
+    margin-left: auto;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+}
+#controls.collapsed .controls-summary { display: block; }
+#settings-button[hidden] { display: none; }
+/* The file's status line ("t.pbn: 16 boards") folds away with the settings;
+   an error still shows. */
+body.playing #status:not(.error) { display: none !important; }
+
 #controls {
     display: flex;
     flex-direction: column;
@@ -116,6 +136,33 @@
 /* ------------------------------------------------------------ choice dialog */
 
 #choice-dialog { max-width: min(94vw, 44rem); width: 44rem; }
+
+/* Choice and Hint can be dragged off your cards by their title bar, and do not
+   dim or blur the table behind them, so your hand stays readable. They stay
+   modal: the bidding waits for them to close. */
+dialog.draggable::backdrop { background: transparent; backdrop-filter: none; }
+dialog.draggable { box-shadow: 0 16px 48px rgb(0 0 0 / 55%); }
+dialog.draggable h2 {
+    cursor: move;
+    user-select: none;
+    touch-action: none;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+dialog.draggable h2::after {
+    content: "drag to move";
+    margin-left: auto;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--text-faint);
+}
+dialog.draggable h2::before {
+    content: "\2807\2807";          /* a grip */
+    color: var(--text-faint);
+    letter-spacing: -2px;
+}
+dialog.draggable.dragging { opacity: 0.92; }
 #choice-dialog .body { max-height: min(70vh, 34rem); overflow-y: auto; }
 .choice-intro { color: var(--text-muted); }
 .choice-list { list-style: none; margin: 0; padding: 0; }

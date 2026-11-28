@@ -215,6 +215,12 @@ With a seat of your own:
   `src/scoring.py`), and both auctions with the calls that differ underlined. This takes a
   request per decision plus a whole deal, so allow a minute or two.
 
+A deal can also be handed over in the link, with no file picking - this is how
+`src/examples/image_to_lin.ipynb` opens a converted screenshot:
+`allwyn-api.html#lin=<the .lin, URL-encoded>&name=board5.lin&seat=S` (optionally `&board=5`,
+`&room=closed`). Use `#`, not `?`, for anything but a tiny file: the app server refuses URLs
+over about 8KB, but the part after `#` never reaches it.
+
 The API address defaults to `http://<this host>:8085`; change it in the **BEN API** box
 (remembered in localStorage) or pass `?api=http://host:8085` in the page URL. The page can be
 served by any static web server - it only needs the API to be reachable and CORS to allow it.
@@ -291,6 +297,10 @@ python scripts/image2lin.py table.png -o Boards/Allwyn/table.lin
 Claude reads the image (board, dealer, vulnerability, names, the four hands, the auction) as
 structured JSON; the script then checks it - 13 cards a hand, 52 different cards, a legal
 auction - before writing anything, and prints the deal so it can be compared with the picture.
+If every call fails with "Could not reach the Anthropic API" although the network is fine, the
+Python has an old `brotli` (Anaconda ships 1.0.9) that the SDK's HTTP layer can't decode
+replies with: `pip install -U brotli`.
+
 A misread is refused with the reason ("SK is in both E and S"); `--json-out deal.json` saves
 what was read, to fix by hand and write with `--json deal.json` (no API call). One hand may be
 missing - it is worked out - and dealer and vulnerability follow from the board number when

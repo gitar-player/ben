@@ -154,7 +154,7 @@ ui.api.value = defaultApiBase();
 
 // ?seat=S in the URL, else the last choice, else nobody.
 {
-    const fromQuery = (new URLSearchParams(window.location.search).get('seat') || '').toUpperCase();
+    const fromQuery = (linkParams().get('seat') || '').toUpperCase();
     let saved = '';
     try { saved = localStorage.getItem(SEAT_KEY) || ''; } catch (_) { /* private mode */ }
     const seat = 'NESW'.includes(fromQuery) && fromQuery ? fromQuery : saved;
@@ -174,13 +174,24 @@ ui.api.addEventListener('change', () => {
 ui.file.addEventListener('change', async () => {
     const file = ui.file.files?.[0];
     if (!file) return;
+    loadDeals(file.name, await file.text());
+});
+
+/**
+ * Read a deal file's text - from the file picker, or a ?lin= link - into the
+ * Board list, and put a board on the table: `board` picks one by its number
+ * (or 1-based position), `room` the open or closed room of a team match.
+ * Returns whether any deal was found.
+ */
+function loadDeals(name, text, { board = null, room = null } = {}) {
     let parsed;
     try {
-        parsed = parseDealFile(file.name, await file.text());
+        parsed = parseDealFile(name, text);
     } catch (error) {
-        setStatus('error', `Could not read ${file.name}: ${error.message}`);
-        return;
+        setStatus('error', `Could not read ${name}: ${error.message}`);
+        return false;
     }
+    const file = { name };
 
     boards = groupTables(parsed.boards);
     fileName = file.name;
@@ -201,15 +212,30 @@ ui.file.addEventListener('change', async () => {
         setStatus('error', [`No deals found in ${file.name}.`, ...parsed.errors].join(' '));
         runner = null;
         paintControls();
-        return;
+        return false;
     }
     const skipped = parsed.errors.length ? ` Skipped ${parsed.errors.length}: ${parsed.errors.join('; ')}` : '';
     const tables = parsed.boards.length !== boards.length ? ` (${parsed.boards.length} tables)` : '';
     setStatus(parsed.errors.length ? 'error' : 'idle',
         `${file.name}: ${boards.length} board${boards.length === 1 ? '' : 's'}${tables}.${skipped}`);
+
+    if (board !== null && board !== '') {
+        const wanted = String(board).trim();
+        let index = boards.findIndex((b) => b.board === wanted);
+        if (index < 0 && /^\d+$/.test(wanted) && Number(wanted) >= 1 && Number(wanted) <= boards.length) {
+            index = Number(wanted) - 1;
+        }
+        if (index >= 0) ui.board.value = String(index);
+        else setStatus('error', `${file.name}: no board ${wanted}; showing the first.`);
+    }
+    if (room) {
+        const r = String(room).toLowerCase();
+        preferredRoom = r.startsWith('c') ? 'Closed room' : r.startsWith('o') ? 'Open room' : preferredRoom;
+    }
     fillRooms();
     loadBoard();
-});
+    return true;
+}
 
 ui.board.addEventListener('change', () => {
     fillRooms();
@@ -1649,3 +1675,39 @@ function initPanelToggle(button, key, field, noun, description) {
 
 render(state, dom);
 paintControls();
+
+/* --------------------------------------------------- a deal from the link */
+
+/**
+ * The link's settings, from its query (?seat=S) and its fragment (#seat=S)
+ * alike, the fragment winning. A deal handed over in the link belongs in the
+ * fragment: browsers never send that to the server, whose limit on a URL is
+ * about 8KB - less than a team match's .lin - while the fragment can run to
+ * megabytes.
+ */
+function linkParams() {
+    const merged = new URLSearchParams(window.location.search);
+    for (const [key, value] of new URLSearchParams(window.location.hash.slice(1))) merged.set(key, value);
+    return merged;
+}
+
+/**
+ * Open straight onto a deal from the URL, so a notebook or script can hand
+ * one over without the file picker:
+ *
+ *   allwyn-api.html#lin=<the .lin, URL-encoded>&name=board5.lin&board=5&room=closed&seat=S
+ *
+ * lin is the file's contents (as BBO's handviewer takes it); name is what the
+ * scorecard keeps it under; board, room and seat are optional - seat is read
+ * with the other settings above. ?lin= works too, for a short file. Nothing
+ * is played until Play hand.
+ */
+{
+    const params = linkParams();
+    const lin = params.get('lin');
+    if (lin) {
+        const name = params.get('name') || 'from-link.lin';
+        loadDeals(name.toLowerCase().endsWith('.pbn') || name.toLowerCase().endsWith('.lin') ? name : `${name}.lin`,
+            lin, { board: params.get('board'), room: params.get('room') });
+    }
+}

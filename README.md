@@ -187,7 +187,7 @@ With a seat of your own:
 - Only your hand is shown, and dummy's once the opening lead is made; all four are shown when
   the deal ends.
 - When it is your call the bidding box appears (level, then strain; **Hint** shows what BEN
-  would call and what it considered; **Choice** lists every call open to you with what it would
+  would call and what it considered, with an **Accept** button that makes that call; **Choice** lists every call open to you with what it would
   show in BEN's bidding system - name, shape and points, alerts flagged - from `/bids`, and
   clicking one makes it. Both dialogs leave the table undimmed and can be dragged off your
   cards by their title bar; they reopen where you left them, and a double-click on the title bar

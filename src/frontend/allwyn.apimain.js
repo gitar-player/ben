@@ -1593,6 +1593,20 @@ async function showHint() {
         }
         body.append(heading, list);
     }
+
+    // Accept: make BEN's suggested call, as long as it is still your call at
+    // the point the hint was for.
+    const accept = $('#hint-accept');
+    const call = normaliseCall(response.bid);
+    const asked = runner.auction.length;
+    if (accept) {
+        accept.textContent = 'Accept ';
+        appendCall(accept, call === 'PASS' ? 'Pass' : call);
+        accept.onclick = () => {
+            dialog.close();
+            if (runner.turn?.human && runner.turn.need === 'bid' && runner.auction.length === asked) makeCall(call);
+        };
+    }
     dialog.showModal();
 }
 
@@ -1702,12 +1716,19 @@ function linkParams() {
  * with the other settings above. ?lin= works too, for a short file. Nothing
  * is played until Play hand.
  */
-{
+function openFromLink() {
     const params = linkParams();
     const lin = params.get('lin');
-    if (lin) {
-        const name = params.get('name') || 'from-link.lin';
-        loadDeals(name.toLowerCase().endsWith('.pbn') || name.toLowerCase().endsWith('.lin') ? name : `${name}.lin`,
-            lin, { board: params.get('board'), room: params.get('room') });
-    }
+    if (!lin) return;
+    // The seat in the link wins over the one remembered from last time.
+    const seat = (params.get('seat') || '').toUpperCase();
+    if ([...ui.seat.options].some((o) => o.value === seat)) ui.seat.value = seat;
+    const name = params.get('name') || 'from-link.lin';
+    loadDeals(name.toLowerCase().endsWith('.pbn') || name.toLowerCase().endsWith('.lin') ? name : `${name}.lin`,
+        lin, { board: params.get('board'), room: params.get('room') });
 }
+
+openFromLink();
+// A tab already showing this page only gets a new #fragment, not a reload,
+// when it is sent another #lin= link: load that deal too.
+window.addEventListener('hashchange', openFromLink);

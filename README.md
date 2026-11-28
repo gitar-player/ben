@@ -4,6 +4,8 @@
 
 [BridgeBaseHistory](https://www.bridgebase.com/myhands/myhands_login.php?t=%2Fmyhands%2Findex.php%3F)
 
+[GIBSystem](http://localhost:8080/gib)
+
 This is a game engine for [bridge](https://en.wikipedia.org/wiki/Contract_bridge).
 It can be used as a robot player, to do analysis, or to develop AI for bridge.
 
@@ -308,6 +310,12 @@ terminal.
    ```
 
    The first request after it starts takes 5-15s while the models load.
+
+   Don't put `nohup` (or `env`) in front of it to run it in the background: macOS strips
+   `DYLD_*` variables from its own protected programs, so the API starts, bids fine, and then
+   dies on the first card play with "Unable to load shared library 'dds'". Set the variable
+   inside a shell instead - `nohup bash -c 'export DYLD_LIBRARY_PATH=...; exec python
+   gameapi.py' &` - or use `start_ben.sh --api`, which exports it itself.
 
 3. Open <http://localhost:8080/app/allwyn-api.html> (or <http://localhost:8080/home> for the
    game-server UI) and reload it.

@@ -1,0 +1,49 @@
+{
+  "board": 5,
+  "dealer": "N",
+  "vulnerability": "NS",
+  "players": {
+    "N": "Robot",
+    "E": "Robot",
+    "S": "iit_bombay",
+    "W": "Robot"
+  },
+  "hands": {
+    "N": {
+      "S": "J43",
+      "H": "K96",
+      "D": "T853",
+      "C": "765"
+    },
+    "E": {
+      "S": "KT76",
+      "H": "JT4",
+      "D": "J976",
+      "C": "83"
+    },
+    "S": {
+      "S": "A92",
+      "H": "Q82",
+      "D": "K",
+      "C": "AKQJT9"
+    },
+    "W": {
+      "S": "Q85",
+      "H": "A753",
+      "D": "AQ42",
+      "C": "42"
+    }
+  },
+  "auction": [
+    "P",
+    "P",
+    "2N",
+    "P",
+    "3N",
+    "P",
+    "P",
+    "P"
+  ],
+  "tricks": null,
+  "notes": ""
+}

@@ -5,6 +5,7 @@ __pycache__
 scripts/match/bidding/training/html
 scripts/training/bidding/binary
 .vscode
+.claude/settings.json
 install/build
 install/dist/config
 install/dist/models

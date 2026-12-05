@@ -351,6 +351,18 @@ a:hover { text-decoration: underline; }
     border-color: rgb(255 255 255 / 14%);
     backdrop-filter: blur(3px);
     box-shadow: var(--shadow);
+
+    /* The panel is dark on the green in both themes, so its text is light in
+       both: the page's light-theme colours (near-black text, black spades)
+       were dark on dark here. */
+    --text:       #f0f3f6;
+    --text-faint: #b8c2cc;
+    --border:     rgb(255 255 255 / 18%);
+    --red:        #ff8a8a;
+    --pip-s:      #f0f3f6;
+    --pip-h:      #ff8a8a;
+    --pip-d:      #ffb35c;
+    --pip-c:      #6fe39b;
 }
 #auction-main #auction table { font-size: 1rem; }
 #auction-main #auction th {

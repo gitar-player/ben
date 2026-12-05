@@ -298,7 +298,7 @@ function loadBoard() {
     state.showLastTrick = false;
     state.expectTrickConfirm = false;
     ui.logList.replaceChildren();
-    ui.log.hidden = true;
+    paintPlayLog();
     dealEndHandled = false;
     benStarted = false;
     ui.compare.hidden = true;
@@ -1126,7 +1126,17 @@ function initialDebugShown() {
     try { return localStorage.getItem(DEBUG_KEY) === '1'; } catch (_) { return false; }
 }
 
+/**
+ * "BEN's decisions" - every call and card with the engine that chose it - is
+ * a debugging aid, so it shows only while debug mode is on (and has entries).
+ * It is recorded either way, so turning Debug on mid-deal shows it all.
+ */
+function paintPlayLog() {
+    ui.log.hidden = !(debugShown && ui.logList.children.length > 0);
+}
+
 function paintDebugToggle() {
+    paintPlayLog();
     if (debugUi.panel) debugUi.panel.hidden = !debugShown;
     if (!debugToggle) return;
     debugToggle.textContent = debugShown ? 'Hide Debug' : 'Debug';
@@ -1623,7 +1633,6 @@ function showNotice(text, ms = 4000) {
 /* -------------------------------------------------------------- the log */
 
 function addLogEntry(entry) {
-    ui.log.hidden = false;
     const item = document.createElement('li');
 
     const when = document.createElement('span');
@@ -1650,6 +1659,7 @@ function addLogEntry(entry) {
     item.append(when, seat, action, who);
     ui.logList.appendChild(item);
     ui.logList.scrollTop = ui.logList.scrollHeight;
+    paintPlayLog();
 }
 
 /** "Simulation - 72% to make" or the engine name alone when that's all there is. */

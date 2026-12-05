@@ -247,7 +247,7 @@ What it reads and does:
 - Dummy's cards are asked of declarer (`seat` = declarer, `dummy` = dummy's hand), since
   `/play` refuses a call made as dummy. A card that is the only legal play is played without a
   request.
-- The side panel logs every decision with the engine that made it (NN, Simulation, PIMC,
+- With **Debug** on, the side panel's "BEN's decisions" log lists every decision with the engine that made it (NN, Simulation, PIMC,
   Forced..., or You). The result is scored in the page, matching `src/scoring.py`.
 - An illegal or failed answer stops the deal without changing it; **Resume** or **Step** retries.
 

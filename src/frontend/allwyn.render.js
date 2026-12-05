@@ -95,11 +95,10 @@ function renderHands(state, dom) {
 
         if (!handIsVisible(state, seat)) {
             element.style.visibility = 'hidden';
+            element.dataset.renderKey = '';
             return;
         }
-
         element.style.visibility = 'visible';
-        clear(element);
 
         // Trumps to the left, as in bridge.js Hand.render.
         let order = [0, 1, 3, 2];
@@ -107,11 +106,31 @@ function renderHands(state, dom) {
         if (deal.strain === 3) order = [2, 0, 1, 3];
         if (deal.strain === 4) order = [3, 1, 0, 2];
 
+        // The cards that can be played from this hand right now - only these
+        // lift under the pointer, so the rest of the table holds still.
+        const yourTurn = Boolean(state.expectCardInput && deal.turn === seat);
+        const legal = yourTurn
+            ? new Set(hand.cards.filter((card) => hand.isPlayable(card, deal.currentTrick)).map((c) => c.symbol))
+            : new Set();
+
+        // Redraw only when something about the hand changed. Rebuilding on every
+        // update - many a second while BEN thinks - replaced the card under the
+        // pointer, which then sprang up into its hover again: the cards bounced.
+        const key = [order.join(''), hand.cards.map((c) => c.symbol).join(''), [...legal].join('')].join('|');
+        element.classList.toggle('your-turn', yourTurn);
+        if (element.dataset.renderKey === key) return;
+        element.dataset.renderKey = key;
+
+        clear(element);
         for (const suitIndex of order) {
             const container = document.createElement('div');
             container.style.display = 'flex';
             if (hand.suits[suitIndex].length === 0) container.classList.add('empty-suit');
-            else hand.suits[suitIndex].forEach((card) => container.appendChild(cardElement(card)));
+            else hand.suits[suitIndex].forEach((card) => {
+                const el = cardElement(card);
+                if (legal.has(card.symbol)) el.classList.add('legal');
+                container.appendChild(el);
+            });
             element.appendChild(container);
         }
         hand.rendered = true;

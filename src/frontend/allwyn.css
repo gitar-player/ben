@@ -635,7 +635,6 @@ a:hover { text-decoration: underline; }
     font-size: 1.45rem;
     font-weight: 700;
     line-height: 1;
-    cursor: pointer;
     user-select: none;
     transition: translate var(--speed) ease, box-shadow var(--speed) ease;
 }
@@ -663,7 +662,14 @@ a:hover { text-decoration: underline; }
 .card.suit-d { color: var(--face-d); }
 .card.suit-c { color: var(--face-c); }
 
-.card:hover, .card:focus-visible { translate: 0 -10px; box-shadow: var(--shadow); z-index: 5; }
+/* Only a card you can play now lifts under the pointer; everything else on
+   the table holds still, so moving the mouse across it does not set cards
+   bouncing. */
+.card { cursor: default; }
+.hand.your-turn .card.legal { cursor: pointer; }
+.hand.your-turn .card.legal:hover, .hand.your-turn .card.legal:focus-visible {
+    translate: 0 -10px; box-shadow: var(--shadow); z-index: 5;
+}
 
 /* Cards on the table are static, not a fan. */
 .trick-north .card, .trick-south .card, .trick-east .card, .trick-west .card {

@@ -424,7 +424,9 @@ function renderExplanations(state, dom) {
 
         const meaningCell = document.createElement('td');
         meaningCell.className = 'meaning';
-        appendSuitText(meaningCell, text ?? '');
+        // What a pass "shows" ("-- ; 14- HCP") is noise beside the real
+        // calls, so a pass is listed with no meaning.
+        if (call !== 'PASS') appendSuitText(meaningCell, text ?? '');
         row.appendChild(meaningCell);
 
         body.appendChild(row);

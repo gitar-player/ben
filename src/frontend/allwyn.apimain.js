@@ -1517,7 +1517,8 @@ function choiceList(choices, dialog) {
         });
 
         const text = document.createElement('div');
-        const { name, detail } = meaningOf(choice);
+        // Pass is offered as a call, but without its "meaning".
+        const { name, detail } = choice.call === 'PASS' ? { name: '', detail: '' } : meaningOf(choice);
         if (name) {
             const strong = document.createElement('span');
             strong.className = 'choice-name';
@@ -1576,7 +1577,7 @@ async function showHint() {
     suggestion.appendChild(document.createTextNode('BEN suggests: '));
     appendCall(suggestion, response.bid);
     body.appendChild(suggestion);
-    if (response.explanation) {
+    if (response.explanation && normaliseCall(response.bid) !== 'PASS') {
         const explanation = document.createElement('p');
         appendSuitText(explanation, response.explanation);
         body.appendChild(explanation);

@@ -454,7 +454,9 @@ export function groupTables(boards) {
         }
         const fresh = {
             board: deal.board,
-            label: deal.room ? deal.label.replace(/ - (Open|Closed) room$/, '') : deal.label,
+            label: deal.room && deal.label.endsWith(` - ${deal.room}`)
+                ? deal.label.slice(0, -` - ${deal.room}`.length)
+                : deal.label,
             dealer: deal.dealer,
             vul: deal.vul,
             hands: deal.hands,
@@ -470,11 +472,89 @@ export function groupTables(boards) {
     return groups;
 }
 
+/* -------------------------------------------------- BBO Extractor tournaments */
+
+/** A BBO Extractor export, whatever the file is called (they are often saved as .pbn). */
+export function isBboExtractorCsv(text) {
+    return /^\uFEFF?#ProgramName,BBO Extractor/m.test(text) || /^#TravellerLines\s*$/m.test(text);
+}
+
+/** One CSV line into fields, honouring "quoted, fields" and "" escapes. */
+function splitCsv(line) {
+    const fields = [];
+    let field = '';
+    let quoted = false;
+    for (let i = 0; i < line.length; i++) {
+        const c = line[i];
+        if (quoted) {
+            if (c === '"' && line[i + 1] === '"') { field += '"'; i++; }
+            else if (c === '"') quoted = false;
+            else field += c;
+        } else if (c === '"') quoted = true;
+        else if (c === ',') { fields.push(field); field = ''; }
+        else field += c;
+    }
+    fields.push(field);
+    return fields;
+}
+
+/**
+ * A BBO Extractor tournament export: the rankings, then under #TravellerLines
+ * a line per table per board, whose `playdata` column is that table's whole
+ * hand record as URL-encoded LIN. Each line becomes one deal, its `room` the
+ * table - named after its human players, as an individual event pairs each
+ * with robots - so groupTables() gathers a board's tables into one entry,
+ * every one of them a recorded result to compare with.
+ */
+export function parseBboExtractorCsv(text) {
+    const boards = [];
+    const errors = [];
+    const lines = text.split(/\r?\n/);
+    const start = lines.findIndex((l) => l.trim() === '#TravellerLines');
+    if (start < 0 || !lines[start + 1]) return { boards, errors: ['No #TravellerLines section in the file'] };
+
+    const header = splitCsv(lines[start + 1].replace(/^#/, ''));
+    const column = (name) => header.indexOf(name);
+    const event = (lines.find((l) => l.startsWith('#Title,')) ?? '').split(',').slice(1).join(',').trim();
+
+    for (let i = start + 2; i < lines.length && !lines[i].startsWith('#'); i++) {
+        if (!lines[i].trim()) continue;
+        const fields = splitCsv(lines[i]);
+        const get = (name) => (column(name) >= 0 ? fields[column(name)] ?? '' : '');
+        const where = `Board ${get('Board') || '?'}, line ${i + 1}`;
+        const playdata = get('playdata');
+        if (!playdata) {
+            errors.push(`${where}: no playdata`);
+            continue;
+        }
+        let lin = playdata;
+        try { lin = decodeURIComponent(playdata); } catch (_) { /* use it as it is */ }
+        const parsed = parseLin(lin);
+        if (parsed.boards.length === 0) {
+            errors.push(`${where}: ${parsed.errors.join('; ') || 'no deal'}`);
+            continue;
+        }
+        const deal = parsed.boards[0];
+        const humans = ['North', 'South', 'East', 'West']
+            .map((seat) => get(seat).trim())
+            .filter((name) => name && !name.startsWith('~~'));
+        deal.board = get('Board') || deal.board;
+        deal.room = humans.length ? `${humans.join(' & ')}'s table` : `Table ${boards.length + 1}`;
+        deal.label = `Board ${deal.board} - ${deal.room}`;
+        deal.event = event;
+        boards.push(deal);
+    }
+    if (boards.length === 0 && errors.length === 0) errors.push('No traveller lines found');
+    return { boards, errors };
+}
+
 /* ------------------------------------------------------------------ either */
 
 /** Pick the parser from the file name, falling back to sniffing the text. */
 export function parseDealFile(name, text) {
     const lower = String(name ?? '').toLowerCase();
+    // Checked first: BBO Extractor exports are CSV whatever their name says.
+    if (lower.endsWith('.csv') || isBboExtractorCsv(text)) return parseBboExtractorCsv(text);
     if (lower.endsWith('.lin')) return parseLin(text);
     if (lower.endsWith('.pbn')) return parsePbn(text);
     return /\[Deal\s+"/i.test(text) ? parsePbn(text) : parseLin(text);

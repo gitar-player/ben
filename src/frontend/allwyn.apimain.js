@@ -18,7 +18,7 @@ import {
 } from './allwyn.scorecard.js';
 import { parseDealFile, groupTables } from './allwyn.dealfile.js';
 import {
-    BenApi, DealRunner, reviewDecisions, playBenVersion, compareResults, contractString,
+    BenApi, DealRunner, reviewDecisions, playBenVersion, compareResults, contractString, matchpoints,
     normaliseCall, isLegalCall,
 } from './allwyn.api.js';
 
@@ -265,6 +265,9 @@ function fillRooms() {
     const preferred = tables.findIndex((t) => t.room === preferredRoom);
     ui.room.value = String(preferred >= 0 ? preferred : 0);
     ui.roomField.hidden = tables.length < 2;
+    // Two rooms of a team match, or the many tables of a tournament.
+    const caption = ui.roomField.querySelector('span');
+    if (caption) caption.textContent = tables.length > 2 ? `Table (${tables.length})` : 'Room';
 }
 
 /** Put the chosen board on the table, ready to play. */
@@ -557,13 +560,19 @@ function onDealEnd() {
     // Every table the file records for this board: one, or both rooms.
     const recordings = recordedTablesOf(currentGroup);
     const recorded = recordings.length > 0;
-    recordOnScorecard(runner, seat, recordings);
-    if (!recorded && seat < 0) return;
+    const isField = recordings.length >= FIELD_MIN_TABLES;
+    currentField = null;
+    if (!recorded && seat < 0) {
+        recordOnScorecard(runner, seat, recordings);
+        return;
+    }
 
     ui.compare.hidden = false;
     ui.resultYouLabel.textContent = seat < 0 ? "BEN's table" : 'Your table';
     ui.resultYouLabel.hidden = false;
-    if (recorded) showRecorded(runner, recordings, seat);
+    if (isField) showField(runner, recordings, seat);
+    else if (recorded) showRecorded(runner, recordings, seat);
+    recordOnScorecard(runner, seat, recordings);
 
     if (seat >= 0) {
         ui.compareBen.hidden = false;
@@ -571,8 +580,9 @@ function onDealEnd() {
             ui.compareBenStart.hidden = false;
             ui.resultShowCompare.textContent = 'Compare with BEN';
             ui.resultShowCompare.hidden = false;
-            ui.progress.textContent = `Deal complete. Compared with ${recordings.length > 1
-                ? 'the open and closed rooms' : 'the recorded table'}; Compare with BEN for more.`;
+            ui.progress.textContent = `Deal complete. Compared with ${isField
+                ? `the field (${recordings.length} tables)`
+                : recordings.length > 1 ? 'the open and closed rooms' : 'the recorded table'}; Compare with BEN for more.`;
         } else {
             compareWithBen();
         }
@@ -621,6 +631,134 @@ function showRecorded(played, recordings, seat) {
     });
     ui.compareRecorded.replaceChildren(...sections);
     ui.compareRecorded.hidden = false;
+}
+
+/* ----------------------------------------------------------------- the field */
+
+// More recorded tables than this and the board is a tournament's: compared
+// with the field in matchpoints, not table by table.
+const FIELD_MIN_TABLES = 3;
+let currentField = null;       // the field comparison for the deal just played
+
+function percentText(value) {
+    return value === null || value === undefined ? '-' : `${value.toFixed(1)}%`;
+}
+
+/**
+ * Your result against every table recorded for the board, in matchpoints:
+ * 2 for each table you beat, 1 for each you tie. A row on the result box, and
+ * in the side panel the tables ranked by score with yours in its place.
+ */
+function showField(played, recordings, seat) {
+    const view = viewSeat(seat);
+    const side = view % 2 === 0 ? 1 : -1;
+    const you = seat < 0 ? "BEN's table" : 'You';
+    const yourScore = (played.result.score ?? 0) * side;
+    const tables = recordings.map(({ label, recorded }) => ({
+        label,
+        table: recordedTable(recorded, played.board),
+        score: Number.isFinite(recorded.score) ? recorded.score * side : null,
+    }));
+    const others = tables.map((t) => t.score);
+    const mp = matchpoints(yourScore, others);
+
+    // The result box: one line, however many tables.
+    const row = document.createElement('tr');
+    const th = document.createElement('th');
+    th.textContent = 'Field';
+    const td = document.createElement('td');
+    td.colSpan = 4;
+    td.className = 'field';
+    row.append(th, td);
+    ui.resultOthersBody.appendChild(row);
+    ui.resultOthers.hidden = false;
+
+    // The side panel: the verdict, then every table ranked, yours among them.
+    const section = document.createElement('section');
+    const title = document.createElement('h3');
+    title.textContent = `${seat < 0 ? "BEN's table against" : 'Against'} the field (${mp.tables} tables)`;
+    const verdict = document.createElement('p');
+    const benLine = document.createElement('p');
+    benLine.className = 'compare-note';
+    benLine.hidden = true;
+    const list = document.createElement('table');
+    list.className = 'field-table';
+    const head = list.createTHead().insertRow();
+    for (const text of ['Table', 'Contract', '', 'Score', '']) {
+        const h = document.createElement('th');
+        h.textContent = text;
+        head.appendChild(h);
+    }
+    const body = list.createTBody();
+    section.append(title, verdict, benLine, list);
+    ui.compareRecorded.replaceChildren(section);
+    ui.compareRecorded.hidden = false;
+
+    const entries = [{ label: you, table: played, score: yourScore, mine: true }, ...tables];
+    const draw = () => {
+        body.replaceChildren(...[...entries]
+            .sort((a, b) => (b.score ?? -Infinity) - (a.score ?? -Infinity))
+            .map((entry) => fieldLine(entry, yourScore)));
+    };
+    draw();
+
+    verdict.className = `compare-verdict ${mp.percent > 50 ? 'better' : mp.percent < 50 ? 'worse' : ''}`;
+    verdict.textContent = `${percentText(mp.percent)} of the matchpoints - better than ${mp.beaten}, `
+        + `tied with ${mp.tied}, worse than ${mp.lost} of the ${mp.tables} tables.`;
+    td.textContent = `${percentText(mp.percent)} against ${mp.tables} tables`;
+    td.classList.toggle('better', mp.percent > 50);
+    td.classList.toggle('worse', mp.percent < 50);
+
+    currentField = {
+        tables: mp.tables, percent: mp.percent, ben: null,
+        summary() { return { tables: this.tables, percent: this.percent, ben: this.ben, seat }; },
+        addBen(ben) {
+            const benScore = (ben.result.score ?? 0) * side;
+            const benMp = matchpoints(benScore, others);
+            this.ben = benMp.percent;
+            entries.push({ label: 'BEN', table: ben, score: benScore, ben: true });
+            draw();
+            benLine.hidden = false;
+            benLine.textContent = `BEN at all four seats: ${percentText(benMp.percent)} against the same ${benMp.tables} tables.`;
+            td.textContent = `${percentText(mp.percent)} against ${mp.tables} tables - BEN ${percentText(benMp.percent)}`;
+        },
+    };
+}
+
+/** One table in the field list: who, contract, result, score, and how yours compares with it. */
+function fieldLine({ label, table, score, mine, ben }, yourScore) {
+    const tr = document.createElement('tr');
+    if (mine) tr.className = 'mine';
+    if (ben) tr.className = 'ben';
+    const cellOf = (text, className = '') => {
+        const td = document.createElement('td');
+        td.textContent = text;
+        if (className) td.className = className;
+        tr.appendChild(td);
+        return td;
+    };
+    cellOf(label, 'who').title = label;
+    const contractCell = cellOf('');
+    const c = parseContract(table.result.contract);
+    if (c) {
+        appendCall(contractCell, `${c.level}${c.strain}`);
+        contractCell.appendChild(document.createTextNode(`${c.doubling} ${c.declarer}`));
+    } else {
+        contractCell.textContent = 'Pass';
+    }
+    const tricks = table.result.tricks_taken;
+    cellOf(c && Number.isFinite(tricks) ? madeShort(c.level, tricks) : '');
+    cellOf(score === null ? '?' : signed(score), 'num');
+    const mark = cellOf('', 'vs');
+    if (!mine && !ben && score !== null) {
+        mark.textContent = yourScore > score ? 'beaten' : yourScore === score ? 'tied' : 'lost';
+        mark.classList.add(yourScore > score ? 'better' : yourScore === score ? 'tie' : 'worse');
+    }
+    return tr;
+}
+
+function addBenToField(ben) {
+    currentField?.addBen(ben);
 }
 
 /** A row on the result box for another table: "Open", "Closed", "Recorded", "BEN". */
@@ -697,8 +835,10 @@ async function compareWithBen() {
     if (cancelled() || !ben) return;
     renderTables(ui.compareResult, played, ben, seat, { you: 'You', other: 'BEN', otherLong: 'BEN' });
     addResultRow('BEN', ben, played, seat);
+    if (currentField) addBenToField(ben);
     updateScorecard(scorecardKey(currentGroup), {
         ben: tableResult(ben.contract, ben.result.tricks_taken, ben.result.score),
+        ...(currentField ? { field: currentField.summary() } : {}),
     });
     status('');
     ui.resultCompare.hidden = true;           // the row says it now
@@ -974,9 +1114,11 @@ function recordOnScorecard(played, seat, recordings) {
         label: played.board.label,
         seat,
         ours: tableResult(played.contract, played.result.tricks_taken, played.result.score),
-        recorded: recordings.map(({ label, recorded }) => ({
+        // A tournament's field is one summary line, not a line per table.
+        recorded: currentField ? [] : recordings.map(({ label, recorded }) => ({
             label, result: tableResult(recorded.contract, recorded.tricks, recorded.score),
         })),
+        field: currentField ? currentField.summary() : null,
     });
     const rows = scorecardRows().filter((r) => r.key !== row.key);
     rows.push(row);
@@ -1037,8 +1179,9 @@ function scorecardBoard(row) {
         tr.appendChild(cell('sc-table', line.label));
 
         if (!line.result) {
-            // Nothing for this table yet: not recorded in the file, or BEN not asked.
-            const missing = cell('sc-missing', line.missing);
+            // Nothing for this table yet: not recorded in the file, or BEN not
+            // asked - or the field's summary, which has no single result.
+            const missing = cell(line.table === 'field' ? 'sc-field' : 'sc-missing', line.missing);
             missing.colSpan = 4;
             tr.appendChild(missing);
         } else {

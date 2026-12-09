@@ -25,10 +25,12 @@ export function tableResult(contract, tricks, score) {
  * One scorecard row. `seat` is the seat played from (-1 when BEN played all
  * four, which counts North-South as "we"). `recorded` lists the tables the
  * file records - [{label: 'Open room', result}, ...], empty when none - and
- * `ben` may be null.
+ * `ben` may be null. `field`, for a tournament board, is {tables, percent,
+ * ben} - matchpoint percentages against every recorded table - in place of
+ * the recorded tables.
  */
-export function scorecardRow({ key, board, label, seat, ours, recorded = [], ben = null }) {
-    return { key, board, label, seat, ours, recorded, ben, when: new Date().toISOString() };
+export function scorecardRow({ key, board, label, seat, ours, recorded = [], ben = null, field = null }) {
+    return { key, board, label, seat, ours, recorded, ben, field, when: new Date().toISOString() };
 }
 
 /**
@@ -92,7 +94,15 @@ export function outcomeText(result) {
 export function boardLines(row) {
     const lines = [{ table: 'ours', label: row.seat < 0 ? 'BEN (all four)' : 'You', result: row.ours, missing: '' }];
     const recorded = recordedTables(row);
-    if (recorded.length === 0) {
+    if (row.field) {
+        // A tournament: one line for the whole field, in matchpoints.
+        const pct = (v) => (Number.isFinite(v) ? `${v.toFixed(1)}%` : '-');
+        const who = row.seat < 0 ? 'BEN (all four)' : 'you';
+        lines.push({
+            table: 'field', label: `Field (${row.field.tables} tables)`, result: null,
+            missing: `${who} ${pct(row.field.percent)}${Number.isFinite(row.field.ben) ? ` - BEN ${pct(row.field.ben)}` : ''}`,
+        });
+    } else if (recorded.length === 0) {
         lines.push({ table: 'recorded', label: 'Recorded', result: null, missing: 'not in file' });
     }
     for (const { label, result } of recorded) {
@@ -144,7 +154,7 @@ export function toCsv(rows) {
                 row.seat < 0 ? 'BEN (all four)' : SEATS[row.seat],
                 line.label,
                 contractText(line.result),
-                outcomeText(line.result),
+                outcomeText(line.result) || (line.table === 'field' ? line.missing : ''),
                 split.we, split.they,
             ].map(cell).join(','));
         }

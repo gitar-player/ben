@@ -10,11 +10,13 @@
 
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { parsePbn, parseLin, parseDealFile, boardDealer, boardVulnerability, groupTables } from './allwyn.dealfile.js';
+import {
+    parsePbn, parseLin, parseDealFile, boardDealer, boardVulnerability, groupTables, isBboExtractorCsv,
+} from './allwyn.dealfile.js';
 import {
     normaliseCall, auctionToCtx, auctionIsOver, isLegalCall, contractFromAuction,
     contractString, scoreContract, BenApi, DealRunner, ApiError,
-    impsFor, reviewDecisions, playBenVersion, compareResults,
+    impsFor, reviewDecisions, playBenVersion, compareResults, matchpoints,
 } from './allwyn.api.js';
 import { GameState } from './allwyn.state.js';
 import { Card, Trick } from './allwyn.model.js';
@@ -753,6 +755,60 @@ await check('scorecard: We/They by seat, result text, totals and CSV', () => {
         '5,S,Recorded,1NTE,=,,90',
         '5,S,BEN,,,,',
     ]);
+});
+
+/* ------------------------------------------------ tournaments and the field */
+
+const EXTRACTOR_CSV = [
+    '#ProgramName,BBO Extractor',
+    '#Title,Weekly Free Instant',
+    '#TravellerLines',
+    '#Board,North,South,East,West,Result,Contract,Declarer,Tricks,Lead,Score,Percent,playdata',
+    '1,alice,~~bot1,~~bot2,~~bot3,4S=,4S,N,10,HA,420,60,'
+        + encodeURIComponent('pn|alice,~~bot2,~~bot1,~~bot3|md|3SAKQJT98HAK2DAKC2,S765H543D5432C543,S432HQJT9D98CKQJT,|sv|o|ah|Board 1|mb|4S|mb|p|mb|p|mb|p|pg||'),
+    '1,~~b1,bob,~~b2,~~b3,4S+1,4S,N,11,HA,450,90,'
+        + encodeURIComponent('pn|~~b1,~~b2,bob,~~b3|md|3SAKQJT98HAK2DAKC2,S765H543D5432C543,S432HQJT9D98CKQJT,|sv|o|ah|Board 1|mb|4S|mb|p|mb|p|mb|p|pg||'),
+    '#EndOfTravellers',
+].join('\n');
+
+await check('a BBO Extractor CSV is a tournament: a table per traveller line', () => {
+    assert.ok(isBboExtractorCsv(EXTRACTOR_CSV));
+    const { boards, errors } = parseDealFile('results.csv', EXTRACTOR_CSV);
+    assert.deepEqual(errors, []);
+    assert.equal(boards.length, 2);
+    assert.equal(boards[0].room, "alice's table");
+    assert.equal(boards[1].room, "bob's table");
+    assert.equal(boards[0].event, 'Weekly Free Instant');
+    const groups = groupTables(boards);
+    assert.equal(groups.length, 1);
+    assert.equal(groups[0].tables.length, 2);
+    // Sniffed by content as well as by name.
+    assert.equal(parseDealFile('results.pbn', EXTRACTOR_CSV).boards.length, 2);
+});
+
+await check('matchpoints: 2 for each table beaten, 1 for each tied', () => {
+    const mp = matchpoints(420, [450, 420, 400, -50, null]);
+    assert.deepEqual(
+        { points: mp.points, top: mp.top, beaten: mp.beaten, tied: mp.tied, lost: mp.lost, tables: mp.tables },
+        { points: 5, top: 8, beaten: 2, tied: 1, lost: 1, tables: 4 },
+    );
+    assert.equal(mp.percent, 62.5);
+    assert.equal(matchpoints(100, []).percent, null);
+});
+
+await check('scorecard: a tournament board has one Field line, not a line per table', () => {
+    const row = scorecardRow({
+        key: 'k', board: '1', label: 'Board 1', seat: 0,
+        ours: tableResult({ level: 4, strain: 'S', doubling: '', declarer: 0 }, 10, 420),
+        field: { tables: 15, percent: 64.28, ben: null },
+    });
+    const lines = boardLines(row);
+    assert.deepEqual(lines.map((l) => l.label), ['You', 'Field (15 tables)', 'BEN']);
+    assert.equal(lines[1].missing, 'you 64.3%');
+    row.field.ben = 50;
+    assert.equal(boardLines(row)[1].missing, 'you 64.3% - BEN 50.0%');
+    assert.equal(toCsv([row]).trim().split('\n')[2], '1,N,Field (15 tables),,you 64.3% - BEN 50.0%,,');
+    assert.deepEqual(totals([row]).map((t) => t.label), ['You']);
 });
 
 /* ---------------------------------------------------------- files on disk */

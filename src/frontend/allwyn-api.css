@@ -133,6 +133,25 @@ body.playing #status:not(.error) { display: none !important; }
     font-variant-numeric: tabular-nums;
 }
 
+/* --------------------------------------------------------------- the field */
+
+.result-others td.field { white-space: normal; font-weight: 700; color: #fff; }
+.result-others td.field.better { color: #6fdc8c; }
+.result-others td.field.worse { color: #ff8f8f; }
+
+#compare .field-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+#compare .field-table th { color: var(--text-muted); font-weight: 600; text-align: left; padding: 2px 4px; }
+#compare .field-table td { padding: 3px 4px; border-top: 1px solid color-mix(in srgb, var(--border) 50%, transparent); white-space: nowrap; }
+#compare .field-table td.who { max-width: 9rem; overflow: hidden; text-overflow: ellipsis; color: var(--text-muted); }
+#compare .field-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+#compare .field-table td.vs { font-size: 0.78rem; }
+#compare .field-table td.vs.better { color: var(--green); }
+#compare .field-table td.vs.worse { color: var(--red); }
+#compare .field-table td.vs.tie { color: var(--text-muted); }
+#compare .field-table tr.mine td { font-weight: 800; color: var(--text); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+#compare .field-table tr.ben td { font-weight: 700; color: var(--accent); }
+#scorecard-table td.sc-field { font-weight: 700; color: var(--text); }
+
 /* ------------------------------------------------------------ choice dialog */
 
 #choice-dialog { max-width: min(94vw, 44rem); width: 44rem; }

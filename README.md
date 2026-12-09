@@ -240,6 +240,16 @@ What it reads and does:
   carries over to the next board). Whichever room you play, your result is compared with both:
   an Open and a Closed row on the result box, a section each in the side panel, and a line each
   on the scorecard, which keys the board as one whichever room it was played in.
+- Tournaments: a **BBO Extractor CSV** (the `#TravellerLines` export, e.g.
+  `Boards/Allwyn/WeeklyFree.csv`) has a line per table per board, with the deal and play in its
+  `playdata` column. Each board's tables are grouped as above and a **Table (n)** box picks whose
+  seat to take (tables are named after the human players at them). With three or more recorded
+  tables your result is compared with the **field** in matchpoints - 2 for each table you beat,
+  1 for each tie, as BBO scores it: a **Field** row on the result box ("40.0% against 15
+  tables"), and in the side panel every table ranked by score with yours in its place, each
+  marked beaten, tied or lost. **Compare with BEN** adds BEN's percentage against the same
+  tables, and puts BEN's table in the ranking. On the scorecard the board has one **Field (n
+  tables)** line with your percentage (and BEN's) instead of a line per table.
 - Player names in the file - PBN `[North]`, `[East]`, `[South]`, `[West]`, or LIN `pn|`
   (South, West, North, East; a vugraph's closed room takes the second four) - are shown beside
   the seats on the felt. BBO robots (`~~M...`) show as "Robot", with the full name on hover; the

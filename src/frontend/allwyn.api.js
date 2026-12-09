@@ -648,6 +648,27 @@ export async function playBenVersion(board, api, { onStep = () => {}, isCancelle
 }
 
 /**
+ * Matchpoints for `score` against `others` - all from the same side's view:
+ * 2 for each score beaten, 1 for each tied, out of 2 per other table. A
+ * table with no score is left out.
+ */
+export function matchpoints(score, others) {
+    const field = others.filter(Number.isFinite);
+    let points = 0;
+    let beaten = 0;
+    let tied = 0;
+    for (const other of field) {
+        if (score > other) { points += 2; beaten += 1; }
+        else if (score === other) { points += 1; tied += 1; }
+    }
+    const top = 2 * field.length;
+    return {
+        points, top, beaten, tied, lost: field.length - beaten - tied, tables: field.length,
+        percent: top ? (100 * points) / top : null,
+    };
+}
+
+/**
  * Your table against BEN's, from `seat`'s side: each score, the difference
  * and its IMPs. A passed-out deal scores 0.
  */

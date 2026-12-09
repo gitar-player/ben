@@ -1,6 +1,6 @@
 # Bridge
 
-[StartPlaying](https://localhost:8080/app/allwyn-api.html)
+[StartPlaying](http://localhost:8080/app/allwyn-api.html)
 
 [BridgeBaseHistory](https://www.bridgebase.com/myhands/myhands_login.php?t=%2Fmyhands%2Findex.php%3F)
 

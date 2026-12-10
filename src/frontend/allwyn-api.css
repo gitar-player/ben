@@ -460,3 +460,47 @@ dialog.draggable.dragging { opacity: 0.92; }
 #play-log-list .seat   { font-weight: 700; }
 #play-log-list .action { font-weight: 700; white-space: nowrap; }
 #play-log-list .who    { color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ------------------------------------------------------- larger felt text */
+
+/* Everything written on the felt - seat letters and names, board number,
+   tricks, vulnerability, the auction and the end-of-deal result - at
+   --felt-scale times its size in allwyn.css. Only on this page; the cards
+   keep their own size. Boxes sized to their text grow with it. */
+#table {
+    --felt-scale: 1.25;
+    /* The auction box - and the middle of the felt, which is laid out round
+       it - is wider for the bigger text, so the seat headings still fit. Not
+       taller: the felt's height is fixed, and a taller middle row would push
+       South's seat off it; a long auction scrolls instead. */
+    --auction-w: calc(16rem * var(--felt-scale));
+}
+
+#table .seat-label {
+    min-width: calc(34px * var(--felt-scale));
+    height: calc(34px * var(--felt-scale));
+    font-size: calc(1.15rem * var(--felt-scale));
+}
+/* The dealer's "D" sits beside the seat letter, not below it in the badge. */
+#table .seat-label { grid-auto-flow: column; }
+#table .seat-label.dealer::after { font-size: calc(0.6rem * var(--felt-scale)); }
+#table .label-number, #table .label-number .seat-label { font-size: calc(1rem * var(--felt-scale)); }
+#table .seat-name { font-size: calc(0.78rem * var(--felt-scale)); max-width: calc(9.5rem * var(--felt-scale)); }
+#table .tricks { font-size: calc(1rem * var(--felt-scale)); }
+#table .vuln {
+    top: calc(var(--space-3) + 1.6rem * var(--felt-scale));
+    font-size: calc(0.8rem * var(--felt-scale));
+}
+
+#table #auction-main #auction table { font-size: calc(1rem * var(--felt-scale)); }
+#table #auction-main #auction th { font-size: calc(0.78rem * var(--felt-scale)); }
+
+#table .result-label { font-size: calc(0.72rem * var(--felt-scale)); }
+#table .result-contract { font-size: calc(1.6rem * var(--felt-scale)); }
+#table .result-contract .suit { font-size: calc(1.5rem * var(--felt-scale)); }
+#table .result-outcome { font-size: calc(1rem * var(--felt-scale)); }
+#table .result-score { font-size: calc(1.15rem * var(--felt-scale)); }
+#table .result-others { font-size: calc(0.9rem * var(--felt-scale)); }
+#table .result-others th { font-size: calc(0.7rem * var(--felt-scale)); }
+#table .result-compare { font-size: calc(0.9rem * var(--felt-scale)); max-width: calc(21rem * var(--felt-scale)); }
+#table .result-buttons .btn { font-size: calc(0.82rem * var(--felt-scale)); }

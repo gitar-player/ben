@@ -606,6 +606,20 @@ def frontend(filename):
     served.set_header('Cache-Control', 'no-cache')
     return served
 
+# Deal files under Boards/ - .lin, .pbn and BBO Extractor .csv - so a link
+# can open allwyn-api.html on one too big to carry in the URL itself
+# (allwyn-api.html?file=/boards/Allwyn/WeeklyFree.csv). Read only, and
+# static_file keeps requests inside the folder.
+BOARDS_DIR = os.path.abspath(os.path.join(script_dir, '..', '..', 'Boards'))
+
+@app.route('/boards/<path:path>')
+def boards_file(path):
+    if os.path.splitext(path)[1].lower() not in ('.lin', '.pbn', '.csv'):
+        raise HTTPError(404, 'Not a deal file')
+    served = static_file(path, root=BOARDS_DIR, mimetype='text/plain', charset='utf-8')
+    served.set_header('Cache-Control', 'no-cache')
+    return served
+
 @app.route('/favicon.ico')
 def frontend():
     filename = 'favicon.ico'

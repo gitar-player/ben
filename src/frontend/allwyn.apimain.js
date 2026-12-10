@@ -199,7 +199,8 @@ function loadDeals(name, text, { board = null, room = null } = {}) {
     ui.board.replaceChildren(...boards.map((board, i) => {
         const option = document.createElement('option');
         option.value = String(i);
-        const rooms = board.tables.length > 1 ? ', open & closed rooms' : '';
+        const rooms = board.tables.length > 2 ? `, ${board.tables.length} tables`
+            : board.tables.length > 1 ? ', open & closed rooms' : '';
         option.textContent = `${board.label} (dealer ${board.dealer}, vul ${board.vul}${rooms})`;
         return option;
     }));
@@ -229,8 +230,14 @@ function loadDeals(name, text, { board = null, room = null } = {}) {
         else setStatus('error', `${file.name}: no board ${wanted}; showing the first.`);
     }
     if (room) {
-        const r = String(room).toLowerCase();
-        preferredRoom = r.startsWith('c') ? 'Closed room' : r.startsWith('o') ? 'Open room' : preferredRoom;
+        // "open" or "closed" for a team match; for a tournament, a player's
+        // name picks the table they sat at.
+        const r = String(room).trim().toLowerCase();
+        const all = boards.flatMap((b) => b.tables);
+        const named = all.find((t) => (t.players ?? []).some((p) => p?.toLowerCase() === r))
+            ?? all.find((t) => t.room?.toLowerCase().includes(r));
+        preferredRoom = named?.room
+            ?? (r.startsWith('c') ? 'Closed room' : r.startsWith('o') ? 'Open room' : preferredRoom);
     }
     fillRooms();
     loadBoard();
@@ -1869,17 +1876,42 @@ function linkParams() {
  * scorecard keeps it under; board, room and seat are optional - seat is read
  * with the other settings above. ?lin= works too, for a short file. Nothing
  * is played until Play hand.
+ *
+ *   allwyn-api.html?file=/boards/Allwyn/WeeklyFree.csv&seat=S&room=<player>
+ *
+ * file instead fetches a deal file the app server has under Boards/ - for one
+ * too big to put in a link, like a tournament's CSV. room may name a player,
+ * to sit at their table.
  */
-function openFromLink() {
+async function openFromLink() {
     const params = linkParams();
     const lin = params.get('lin');
-    if (!lin) return;
+    const file = params.get('file');
+    if (!lin && !file) return;
     // The seat in the link wins over the one remembered from last time.
     const seat = (params.get('seat') || '').toUpperCase();
     if ([...ui.seat.options].some((o) => o.value === seat)) ui.seat.value = seat;
+    const options = { board: params.get('board'), room: params.get('room') };
+    if (file) {
+        // Only from this server: the link names a file, it cannot point elsewhere.
+        const url = new URL(file, window.location.href);
+        if (url.origin !== window.location.origin) {
+            setStatus('error', `Not opening ${file}: only files from this server can be loaded by link.`);
+            return;
+        }
+        const name = params.get('name') || decodeURIComponent(url.pathname.split('/').pop());
+        try {
+            const response = await fetch(url, { cache: 'no-cache' });
+            if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
+            loadDeals(name, await response.text(), options);
+        } catch (error) {
+            setStatus('error', `Could not load ${file}: ${error.message}`);
+        }
+        return;
+    }
     const name = params.get('name') || 'from-link.lin';
     loadDeals(name.toLowerCase().endsWith('.pbn') || name.toLowerCase().endsWith('.lin') ? name : `${name}.lin`,
-        lin, { board: params.get('board'), room: params.get('room') });
+        lin, options);
 }
 
 openFromLink();

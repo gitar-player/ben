@@ -316,6 +316,37 @@ what was read, to fix by hand and write with `--json deal.json` (no API call). O
 missing - it is worked out - and dealer and vulnerability follow from the board number when
 the picture doesn't show them.
 
+#### Downloading a BBO tournament as a CSV: `scripts/bbo2csv.py`
+
+Give it a tournament you played on BBO and it writes every table of every board as a CSV in
+BBO Extractor's layout, ready for the field comparison in `allwyn-api.html`:
+
+```bash
+python scripts/bbo2csv.py 'https://www.bridgebase.com/myhands/hands.php?tourney=SB%3Aname-1796694129-&username=name' \
+    -o Boards/Allwyn/WeeklyFree.csv
+```
+
+The tournament can be a myhands `hands.php?tourney=` link, a `tview.php?t=` results link, or
+the bare id (`SB:name-1796694129`). It logs in to BBO with `BBO_USERNAME` and `BBO_PASSWORD`
+from the environment or from `.env` at the repository root (gitignored; the password is sent
+only to bridgebase.com and never printed). It reads the tournament's board list, each board's
+traveller - every table's players, result, score, percentage and hand record - and the
+results page (title, ranking, strata): about ten page loads, half a second apart. BBO keeps
+hand records only for tournaments the account played in, for about 60 days.
+
+To open the page on a downloaded file, the app server serves deal files under `Boards/`
+(`.csv`, `.lin`, `.pbn` only) at `/boards/...`, and the page loads one given as `file=`.
+`room=` can name a player, to sit at their table:
+`http://localhost:8080/app/allwyn-api.html?file=/boards/Allwyn/WeeklyFree.csv&board=1&seat=S&room=<you>`.
+The notebook `src/examples/image_to_lin.ipynb` does all of this in its last two cells. Paste the
+tournament link, and it downloads the CSV into `Boards/Allwyn/` (only once), shows your result
+on each board, and opens the play page at your own table and seat.
+
+Checked against BBO Extractor's own export of the same tournament: every traveller line
+matches field for field, hand records included. The ranking matches too. The only difference
+is the arbitrary numbers given to robot players, and the order of tables with tied scores
+within a board.
+
 #### Starting it automatically at login (macOS)
 
 `~/Library/LaunchAgents/com.ben.app.plist` runs the same script at login and restarts it if it

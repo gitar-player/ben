@@ -170,11 +170,14 @@ describes (endpoints in [README-api.md](README-api.md)).
    `python gameapi.py --host 0.0.0.0 --allowed-hosts '*'` (on macOS, with `DYLD_LIBRARY_PATH` set
    as `start_ben.sh` sets it). In Docker, `start_ben_all.sh` starts both.
 2. Open `http://localhost:8080/app/allwyn-api.html`.
-3. Choose a `.pbn` or `.lin` file, pick a board from the list, then **Play hand**.
+3. Choose a `.pbn`, `.lin` or tournament `.csv` file, pick a board from the list, then
+   **Play hand**. The file, board and settings are at the top of the right-hand panel, leaving
+   the left side to the table (in a narrow window they sit above it).
    **Pause**/**Resume**, **Step** (one call or card at a time) and **Restart** control the deal;
    **Pace** sets the delay between actions and **Scoring** sends `tournament=mp` or `imps`.
-   Once **Play hand** starts, the settings fold away to one row - the play buttons, the progress
-   line, and what is being played ("Board 1 · Closed room · You: East") - so the table moves up.
+   Once **Play hand** starts, the settings fold away, leaving the play buttons, the progress
+   line, and what is being played ("Board 1 · Closed room · You: East"), so the bidding
+   explanations move up.
    **Settings** opens them again mid-deal; they come back by themselves when the deal ends.
 4. To play a seat yourself, pick it under **You play** (default **None**: BEN plays all four).
    Changing it starts the board again; `?seat=S` in the URL sets it too.

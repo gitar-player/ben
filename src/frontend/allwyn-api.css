@@ -6,7 +6,7 @@
 
 /* ------------------------------------------------------------------ layout */
 
-/* Two independent columns: controls over the table on the left, explanations
+/* Two independent columns: the table on the left; the controls, explanations
    and the log on the right. allwyn.css puts the bidding box and the table in
    two grid rows with the sidebar spanning both, so as the log grew the rows
    grew with it and pushed the table down card by card. Wide enough for the
@@ -37,14 +37,21 @@
     overflow-y: auto;
 }
 
-/* Too narrow for table and sidebar side by side: stack them, table first. */
+/* Too narrow for table and sidebar side by side: stack them - the controls
+   first, where the file is chosen, then the table, then the rest of the
+   sidebar. The sidebar's box goes, so its panels can sit either side of the
+   table. */
 @media (max-width: 1420px) {
     #container {
         grid-template-columns: minmax(0, 1fr);
-        grid-template-areas: "stage" "sidebar";
+        grid-template-areas: "controls" "stage" "compare" "explain" "play-log";
     }
     #stage #play-area { margin-inline: auto; }
-    #sidebar { position: static; max-height: none; overflow-y: visible; }
+    #sidebar { display: contents; }
+    #controls { grid-area: controls; }
+    #compare { grid-area: compare; }
+    #explain { grid-area: explain; }
+    #play-log { grid-area: play-log; }
 }
 
 /* Only shown when you play a seat. The gameserver's Alert button has nothing
@@ -52,18 +59,14 @@
 #bidding[hidden] { display: none; }
 #bidding-calls .alert { display: none; }
 
-/* Once play starts the settings fold away to one row: the play buttons, the
-   progress line, what is being played, and a Settings button to get them back. */
+/* Once play starts the settings fold away, leaving the play buttons, a
+   Settings button to get them back, the progress line and what is being played. */
 #controls.collapsed { padding-block: var(--space-2); }
 #controls.collapsed .controls-row:not(.controls-buttons) { display: none; }
 .controls-summary {
     display: none;
-    margin-left: auto;
     font-size: 0.85rem;
     color: var(--text-muted);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
     min-width: 0;
 }
 #controls.collapsed .controls-summary { display: block; }
@@ -93,9 +96,10 @@ body.playing #status:not(.error) { display: none !important; }
     color: var(--text-muted);
     min-width: 0;
 }
-.field-file  { flex: 1 1 14rem; }
-.field-board { flex: 1 1 12rem; }
-.field-api   { flex: 1 1 14rem; }
+/* In the sidebar: the file, board, table, API address and seat a line each;
+   scoring and pace share one. */
+.field { flex: 1 1 8rem; }
+.field-file, .field-board, .field-api, .field-seat, #room-field { flex-basis: 100%; }
 
 .field input,
 .field select {
@@ -122,7 +126,13 @@ body.playing #status:not(.error) { display: none !important; }
 }
 .field select:disabled { color: var(--text-faint); }
 
-.controls-buttons { align-items: center; }
+.controls-buttons { align-items: center; row-gap: var(--space-2); }
+/* Buttons on the first line; the progress and what is being played below,
+   a line each. */
+#settings-button { order: 1; }
+.controls-buttons .progress { order: 2; flex-basis: 100%; }
+.controls-buttons .progress:empty { display: none; }
+.controls-summary { order: 3; flex-basis: 100%; }
 .btn:disabled { opacity: 0.45; cursor: default; }
 .btn:disabled:hover { background: var(--bg-raised); border-color: var(--border); }
 .btn-primary:disabled:hover { background: var(--accent); filter: none; }
@@ -135,9 +145,9 @@ body.playing #status:not(.error) { display: none !important; }
 
 /* --------------------------------------------------------------- the field */
 
-.result-others td.field { white-space: normal; font-weight: 700; color: #fff; }
-.result-others td.field.better { color: #6fdc8c; }
-.result-others td.field.worse { color: #ff8f8f; }
+.result-others td.field-result { white-space: normal; font-weight: 700; color: #fff; }
+.result-others td.field-result.better { color: #6fdc8c; }
+.result-others td.field-result.worse { color: #ff8f8f; }
 
 #compare .field-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
 #compare .field-table th { color: var(--text-muted); font-weight: 600; text-align: left; padding: 2px 4px; }
@@ -467,13 +477,15 @@ dialog.draggable.dragging { opacity: 0.92; }
    tricks, vulnerability, the auction and the end-of-deal result - at
    --felt-scale times its size in allwyn.css. Only on this page; the cards
    keep their own size. Boxes sized to their text grow with it. */
-#table {
+#play-area {
     --felt-scale: 1.25;
-    /* The auction box - and the middle of the felt, which is laid out round
-       it - is wider for the bigger text, so the seat headings still fit. Not
-       taller: the felt's height is fixed, and a taller middle row would push
-       South's seat off it; a long auction scrolls instead. */
+    /* The felt grows with its text, so nothing on it overlaps: taller, and
+       the middle (where the auction sits and the trick forms) wider and taller. */
+    --table-h: calc(23.5rem * var(--felt-scale));
+}
+#table {
     --auction-w: calc(16rem * var(--felt-scale));
+    --auction-h: calc(10rem * var(--felt-scale));
 }
 
 #table .seat-label {

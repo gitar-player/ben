@@ -37,68 +37,10 @@
     <p id="notice" class="notice" role="alert" aria-live="assertive" hidden></p>
 
     <main id="container">
-        <!-- Controls and table share the left column; the sidebar has the right
-             one to itself, so however long its log grows the table stays put. -->
+        <!-- The table has the left column; the controls, explanations and
+             comparison share the right one, which scrolls on its own, so however
+             long its log grows the table stays put. -->
         <div id="stage">
-        <!-- Where allwyn.html has its bidding box: BEN bids every seat here. -->
-        <section id="controls" class="panel" aria-label="Deal controls">
-            <div class="controls-row">
-                <label class="field field-file">
-                    <span>Deal file</span>
-                    <input type="file" id="deal-file" accept=".pbn,.lin,.csv,text/plain,text/csv">
-                </label>
-                <label class="field field-board">
-                    <span>Board</span>
-                    <select id="board-select" disabled>
-                        <option>Load a .pbn or .lin file</option>
-                    </select>
-                </label>
-                <label class="field" id="room-field" hidden>
-                    <span>Room</span>
-                    <select id="room-select"></select>
-                </label>
-                <label class="field field-api">
-                    <span>BEN API</span>
-                    <input type="url" id="api-base" spellcheck="false" autocomplete="off">
-                </label>
-                <label class="field">
-                    <span>You play</span>
-                    <select id="human-seat">
-                        <option value="">None - BEN plays all four</option>
-                        <option value="N">North</option>
-                        <option value="E">East</option>
-                        <option value="S">South</option>
-                        <option value="W">West</option>
-                    </select>
-                </label>
-                <label class="field">
-                    <span>Scoring</span>
-                    <select id="tournament">
-                        <option value="">Server default</option>
-                        <option value="mp">Matchpoints</option>
-                        <option value="imps">IMPs</option>
-                    </select>
-                </label>
-                <label class="field">
-                    <span>Pace</span>
-                    <select id="pace">
-                        <option value="0">Fast</option>
-                        <option value="500" selected>Normal</option>
-                        <option value="1500">Slow</option>
-                    </select>
-                </label>
-            </div>
-            <div class="controls-row controls-buttons">
-                <button type="button" class="btn btn-primary" id="play-button" disabled>Play hand</button>
-                <button type="button" class="btn" id="step-button" disabled>Step</button>
-                <button type="button" class="btn" id="restart-button" disabled>Restart</button>
-                <span class="progress" id="progress" aria-live="polite"></span>
-                <!-- Shown once play starts, when the settings above fold away. -->
-                <span class="controls-summary" id="controls-summary"></span>
-                <button type="button" class="btn" id="settings-button" aria-expanded="true" hidden>Settings</button>
-            </div>
-        </section>
-
         <!-- Your bidding box, when you play a seat. -->
         <div id="bidding" aria-label="Bidding box" hidden></div>
 
@@ -192,6 +134,66 @@
         </div>
 
         <aside id="sidebar">
+            <!-- The deal file, board, seat and settings, and the play buttons: at
+                 the top of the sidebar, leaving the left column to the table. -->
+            <section id="controls" class="panel" aria-label="Deal controls">
+                <div class="controls-row">
+                    <label class="field field-file">
+                        <span>Deal file</span>
+                        <input type="file" id="deal-file" accept=".pbn,.lin,.csv,text/plain,text/csv">
+                    </label>
+                    <label class="field field-board">
+                        <span>Board</span>
+                        <select id="board-select" disabled>
+                            <option>Load a .pbn or .lin file</option>
+                        </select>
+                    </label>
+                    <label class="field" id="room-field" hidden>
+                        <span>Room</span>
+                        <select id="room-select"></select>
+                    </label>
+                    <label class="field field-api">
+                        <span>BEN API</span>
+                        <input type="url" id="api-base" spellcheck="false" autocomplete="off">
+                    </label>
+                    <label class="field field-seat">
+                        <span>You play</span>
+                        <select id="human-seat">
+                            <option value="">None - BEN plays all four</option>
+                            <option value="N">North</option>
+                            <option value="E">East</option>
+                            <option value="S">South</option>
+                            <option value="W">West</option>
+                        </select>
+                    </label>
+                    <label class="field">
+                        <span>Scoring</span>
+                        <select id="tournament">
+                            <option value="">Server default</option>
+                            <option value="mp">Matchpoints</option>
+                            <option value="imps">IMPs</option>
+                        </select>
+                    </label>
+                    <label class="field">
+                        <span>Pace</span>
+                        <select id="pace">
+                            <option value="0">Fast</option>
+                            <option value="500" selected>Normal</option>
+                            <option value="1500">Slow</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="controls-row controls-buttons">
+                    <button type="button" class="btn btn-primary" id="play-button" disabled>Play hand</button>
+                    <button type="button" class="btn" id="step-button" disabled>Step</button>
+                    <button type="button" class="btn" id="restart-button" disabled>Restart</button>
+                    <span class="progress" id="progress" aria-live="polite"></span>
+                    <!-- Shown once play starts, when the settings above fold away. -->
+                    <span class="controls-summary" id="controls-summary"></span>
+                    <button type="button" class="btn" id="settings-button" aria-expanded="true" hidden>Settings</button>
+                </div>
+            </section>
+
             <!-- Filled in after a deal you played: BEN in your seat, and BEN at all four. -->
             <section id="compare" class="panel" aria-label="Your deal compared" hidden>
                 <h2>Comparison</h2>

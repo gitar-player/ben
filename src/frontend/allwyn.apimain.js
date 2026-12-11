@@ -675,7 +675,7 @@ function showField(played, recordings, seat) {
     th.textContent = 'Field';
     const td = document.createElement('td');
     td.colSpan = 4;
-    td.className = 'field';
+    td.className = 'field-result';
     row.append(th, td);
     ui.resultOthersBody.appendChild(row);
     ui.resultOthers.hidden = false;

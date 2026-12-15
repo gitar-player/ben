@@ -1,0 +1,1561 @@
+% PBN 2.1 
+% File converted with "LinToPbnConverter" (Version 1.3)
+% (c) J.L PELISSON 2009  : pelissonjl@aol.com
+% Free for a non commercial use only 
+% 
+[Event "BBO2-2015WBTC-BB"]
+[Site "F4"]
+[HomeTeam "SWEDEN"]
+[VisitTeam "POLAND"]
+[Board "17"]
+[West "JASSEM"]
+[North "WARNE"]
+[East "MAZURKIEWI"]
+[South "BERGDAHL"]
+[Room "Open"]
+[Scoring "IMP"]
+[Vulnerable "None"]
+[Dealer "N"]
+[Deal "N:AJ.AK73.K42.T752 T643.QJ985.A6.84 K52.T642.J93.K63 Q987..QT875.AQJ9"]
+{
+                   Nord
+                   AV
+                   AR73
+                   R42
+                   X752
+  Ouest                            Est
+  D987                             X643
+  -                                 DV985
+  DX875                            A6
+  ADV9                             84
+                   Sud
+                   R52
+                   X642
+                   V93
+                   R63
+}
+[Declarer "E"]
+[Contract "2S"]
+[Result "8"]
+[Score "NS -110"]
+[Auction "N"]
+1D    1H    1S  =1=    X
+1NT   2S    Pass  Pass
+Pass
+[Note "1:tr to 1NT"]
+[Play "S"]
+C3 CQ C2 C4
+D9 D5 D4 DA
+CK CA C5 C8
+C6 CJ C7 D6
+D3 D7 D2 S3
+H2 S7 H3 H5
+DJ D8 DK S4
+H4 S8 H7 H8
+SK DT CT S6
+S5 -  -  -
+*
+
+[Event "BBO2-2015WBTC-BB"]
+[Site "F4"]
+[Board "17"]
+[West "SYLVAN"]
+[North "KALITA"]
+[East "WRANG|"]
+[South "NOWOSADZKI"]
+[Room "Closed"]
+[Scoring "IMP"]
+[Vulnerable "None"]
+[Dealer "N"]
+[Deal "N:AJ.AK73.K42.T752 T643.QJ985.A6.84 K52.T642.J93.K63 Q987..QT875.AQJ9"]
+{
+                   Nord
+                   AV
+                   AR73
+                   R42
+                   X752
+  Ouest                            Est
+  D987                             X643
+  -                                 DV985
+  DX875                            A6
+  ADV9                             84
+                   Sud
+                   R52
+                   X642
+                   V93
+                   R63
+}
+[Declarer "N"]
+[Contract "1NT"]
+[Result "7"]
+[Score "NS 90"]
+[Auction "N"]
+1NT   Pass  Pass  Pass
+[Play "E"]
+HQ H2 D5 HA
+HJ H4 C9 H3
+ST S2 S7 SJ
+C8 C3 CJ C2
+S3 S5 SQ SA
+C4 C6 CQ C5
+H9 CK CA C7
+S4 SK S9 D2
+H8 H6 D7 HK
+H5 D3 D8 CT
+D6 HT S8 H7
+DA D9 DT DK
+S6 DJ DQ D4
+*
+
+[Event "BBO2-2015WBTC-BB"]
+[Site "F4"]
+[Board "18"]
+[West "JASSEM"]
+[North "WARNE"]
+[East "MAZURKIEWI"]
+[South "BERGDAHL"]
+[Room "Open"]
+[Scoring "IMP"]
+[Vulnerable "NS"]
+[Dealer "E"]
+[Deal "E:Q85.KJT984..Q852 A97.Q5.AKQJ732.6 J42.A3.T85.KJ943 KT63.762.964.AT7"]
+{
+                   Nord
+                   RX63
+                   762
+                   964
+                   AX7
+  Ouest                            Est
+  V42                              D85
+  A3                               RVX984
+  X85                              -
+  RV943                            D852
+                   Sud
+                   A97
+                   D5
+                   ARDV732
+                   6
+}
+[Declarer "S"]
+[Contract "5D"]
+[Result "10"]
+[Score "NS -100"]
+[Auction "E"]
+2D    X     3H    Pass
+Pass  4D    Pass  5D
+Pass  Pass  Pass
+[Play "W"]
+HA H2 H4 H5
+H3 H6 HK HQ
+C3 H7 H9 DK
+D5 D4 H8 DA
+D8 D6 HT DQ
+DT D9 HJ DJ
+C4 S3 C2 D7
+S4 S6 C5 D2
+C9 C7 C8 D3
+S2 SK S5 S7
+SJ ST S8 SA
+CJ CA CQ C6
+CK CT SQ S9
+*
+
+[Event "BBO2-2015WBTC-BB"]
+[Site "F4"]
+[Board "18"]
+[West "SYLVAN"]
+[North "KALITA"]
+[East "WRANG|"]
+[South "NOWOSADZKI"]
+[Room "Closed"]
+[Scoring "IMP"]
+[Vulnerable "NS"]
+[Dealer "E"]
+[Deal "E:Q85.KJT984..Q852 A97.Q5.AKQJ732.6 J42.A3.T85.KJ943 KT63.762.964.AT7"]
+{
+                   Nord
+                   RX63
+                   762
+                   964
+                   AX7
+  Ouest                            Est
+  V42                              D85
+  A3                               RVX984
+  X85                              -
+  RV943                            D852
+                   Sud
+                   A97
+                   D5
+                   ARDV732
+                   6
+}
+[Declarer "S"]
+[Contract "3NT"]
+[Result "12"]
+[Score "NS 690"]
+[Auction "E"]
+2D    3NT   Pass  Pass
+Pass
+[Play "W"]
+S2 S3 S8 S9
+D8 D4 H4 DA
+D5 D6 H8 DK
+DT D9 H9 DQ
+C3 H2 C2 DJ
+C4 H6 C5 D7
+S4 H7 HT D3
+SJ C7 C8 D2
+C9 SK S5 S7
+CJ CA CQ C6
+H3 S6 SQ SA
+*
+
+[Event "BBO2-2015WBTC-BB"]
+[Site "F4"]
+[Board "19"]
+[West "JASSEM"]
+[North "WARNE"]
+[East "MAZURKIEWI"]
+[South "BERGDAHL"]
+[Room "Open"]
+[Scoring "IMP"]
+[Vulnerable "EW"]
+[Dealer "S"]
+[Deal "S:AK865.AT42.4.KT2 QJ7.Q7.AKQ8532.9 T9432.J3.97.Q753 .K9865.JT6.AJ864"]
+{
+                   Nord
+                   X9432
+                   V3
+                   97
+                   D753
+  Ouest                            Est
+  DV7                              -
+  D7                               R9865
+  ARD8532                          VX6
+  9                                AV864
+                   Sud
+                   AR865
+                   AX42
+                   4
+                   RX2
+}
+[Declarer "W"]
+[Contract "5DX"]
+[Result "12"]
+[Score "NS -950"]
+[Auction "S"]
+1S    2D    4S    5D
+X     Pass  Pass  Pass
+[Play "N"]
+ST D6 S6 S7
+H3 H5 HA H7
+D7 DT D4 D3
+HJ H6 H2 HQ
+S4 DJ S8 SJ
+C3 H8 H4 DQ
+D9 -  -  DA
+*
+
+[Event "BBO2-2015WBTC-BB"]
+[Site "F4"]
+[Board "19"]
+[West "SYLVAN"]
+[North "KALITA"]
+[East "WRANG|"]
+[South "NOWOSADZKI"]
+[Room "Closed"]
+[Scoring "IMP"]
+[Vulnerable "EW"]
+[Dealer "S"]
+[Deal "S:AK865.AT42.4.KT2 QJ7.Q7.AKQ8532.9 T9432.J3.97.Q753 .K9865.JT6.AJ864"]
+{
+                   Nord
+                   X9432
+                   V3
+                   97
+                   D753
+  Ouest                            Est
+  DV7                              -
+  D7                               R9865
+  ARD8532                          VX6
+  9                                AV864
+                   Sud
+                   AR865
+                   AX42
+                   4
+                   RX2
+}
+[Declarer "S"]
+[Contract "5SX"]
+[Result "9"]
+[Score "NS -300"]
+[Auction "S"]
+1S    X     4S    5D
+5S    Pass  Pass  X
+Pass  Pass  Pass
+[Play "W"]
+DK D7 DJ D4
+SQ S2 C4 SA
+HQ H3 H6 H2
+C9 C3 -  -
+*
+
+[Event "BBO2-2015WBTC-BB"]
+[Site "F4"]
+[Board "20"]
+[West "JASSEM"]
+[North "WARNE"]
+[East "MAZURKIEWI"]
+[South "BERGDAHL"]
+[Room "Open"]
+[Scoring "IMP"]
+[Vulnerable "All"]
+[Dealer "W"]
+[Deal "W:QT73.QJ87.AK82.9 A4.A95.QT43.QT54 J965.K642.J65.AK K82.T3.97.J87632"]
+{
+                   Nord
+                   A4
+                   A95
+                   DX43
+                   DX54
+  Ouest                            Est
+  DX73                             V965
+  DV87                             R642
+  AR82                             V65
+  9                                AR
+                   Sud
+                   R82
+                   X3
+                   97
+                   V87632
+}
+[Declarer "E"]
+[Contract "4H"]
+[Result "10"]
+[Score "NS -620"]
+[Auction "W"]
+1D    Pass  1H    Pass
+2H    Pass  4H    Pass
+Pass  Pass
+[Play "S"]
+D9 DA D3 D6
+H3 HQ HA H2
+D7 D2 DT DJ
+HT HJ H5 H4
+C7 H7 H9 HK
+S8 ST SA S5
+*
+
+[Event "BBO2-2015WBTC-BB"]
+[Site "F4"]
+[Board "20"]
+[West "SYLVAN"]
+[North "KALITA"]
+[East "WRANG|"]
+[South "NOWOSADZKI"]
+[Room "Closed"]
+[Scoring "IMP"]
+[Vulnerable "All"]
+[Dealer "W"]
+[Deal "W:QT73.QJ87.AK82.9 A4.A95.QT43.QT54 J965.K642.J65.AK K82.T3.97.J87632"]
+{
+                   Nord
+                   A4
+                   A95
+                   DX43
+                   DX54
+  Ouest                            Est
+  DX73                             V965
+  DV87                             R642
+  AR82                             V65
+  9                                AR
+                   Sud
+                   R82
+                   X3
+                   97
+                   V87632
+}
+[Declarer "E"]
+[Contract "4H"]
+[Result "8"]
+[Score "NS 200"]
+[Auction "W"]
+1D    Pass  1H    Pass
+3H    Pass  4H    Pass
+Pass  Pass
+[Play "S"]
+C8 C9 CQ CA
+H3 HQ HA H4
+S2 S3 SA S6
+SK S7 S4 S9
+S8 ST H9 S5
+HT HJ H5 H6
+C2 SQ C4 SJ
+D7 DA D3 D5
+C3 H7 C5 HK
+C6 D2 CT CK
+D9 DK D4 D6
+C7 D8 DQ DJ
+CJ H8 DT H2
+*
+
+[Event "BBO2-2015WBTC-BB"]
+[Site "F4"]
+[Board "21"]
+[West "JASSEM"]
+[North "WARNE"]
+[East "MAZURKIEWI"]
+[South "BERGDAHL"]
+[Room "Open"]
+[Scoring "IMP"]
+[Vulnerable "NS"]
+[Dealer "N"]
+[Deal "N:KJ6.A975.QJ95.94 AQ2.KT82.T86.A72 T7543.Q63.73.T85 98.J4.AK42.KQJ63"]
+{
+                   Nord
+                   RV6
+                   A975
+                   DV95
+                   94
+  Ouest                            Est
+  98                               AD2
+  V4                               RX82
+  AR42                             X86
+  RDV63                            A72
+                   Sud
+                   X7543
+                   D63
+                   73
+                   X85
+}
+[Declarer "W"]
+[Contract "3NT"]
+[Result "11"]
+[Score "NS -460"]
+[Auction "N"]
+Pass  1C  =1=    Pass  2C
+Pass  2H    Pass  3C
+Pass  3S    Pass  3NT
+Pass  Pass  Pass
+[Note "1:!"]
+[Play "N"]
+DQ D6 D7 DA
+H5 H2 HQ HJ
+DJ D8 D3 D4
+D5 DT C8 D2
+C4 C2 C5 CK
+H7 HK H3 H4
+C9 CA CT C3
+H9 C7 S7 CQ
+D9 H8 H6 CJ
+S6 HT S3 C6
+-  -  -  DK
+*
+
+[Event "BBO2-2015WBTC-BB"]
+[Site "F4"]
+[Board "21"]
+[West "SYLVAN"]
+[North "KALITA"]
+[East "WRANG|"]
+[South "NOWOSADZKI"]
+[Room "Closed"]
+[Scoring "IMP"]
+[Vulnerable "NS"]
+[Dealer "N"]
+[Deal "N:KJ6.A975.QJ95.94 AQ2.KT82.T86.A72 T7543.Q63.73.T85 98.J4.AK42.KQJ63"]
+{
+                   Nord
+                   RV6
+                   A975
+                   DV95
+                   94
+  Ouest                            Est
+  98                               AD2
+  V4                               RX82
+  AR42                             X86
+  RDV63                            A72
+                   Sud
+                   X7543
+                   D63
+                   73
+                   X85
+}
+[Declarer "W"]
+[Contract "3NT"]
+[Result "10"]
+[Score "NS -430"]
+[Auction "N"]
+1D    X     Pass  2D
+Pass  2H    Pass  3C
+Pass  3D  =1=    Pass  3NT
+Pass  Pass  Pass
+[Note "1:alert"]
+[Play "N"]
+DQ D6 D7 DA
+H5 H2 HQ HJ
+DJ D8 D3 D4
+D5 DT S7 D2
+C4 C2 C5 CK
+HA H8 H3 H4
+*
+
+[Event "BBO2-2015WBTC-BB"]
+[Site "F4"]
+[Board "22"]
+[West "JASSEM"]
+[North "WARNE"]
+[East "MAZURKIEWI"]
+[South "BERGDAHL"]
+[Room "Open"]
+[Scoring "IMP"]
+[Vulnerable "EW"]
+[Dealer "E"]
+[Deal "E:A9863.AJ6.QJ.T86 QT.9852.32.J7543 52.7.AKT974.AQ92 KJ74.KQT43.865.K"]
+{
+                   Nord
+                   RV74
+                   RDX43
+                   865
+                   R
+  Ouest                            Est
+  52                               A9863
+  7                                AV6
+  ARX974                           DV
+  AD92                             X86
+                   Sud
+                   DX
+                   9852
+                   32
+                   V7543
+}
+[Declarer "E"]
+[Contract "3NT"]
+[Result "10"]
+[Score "NS -630"]
+[Auction "E"]
+1S    Pass  2D    Pass
+2S    Pass  3C    Pass
+3NT   Pass  Pass  Pass
+[Play "S"]
+H8 H7 HQ H6
+H2 S2 H4 HJ
+D2 D4 D6 DQ
+C5 CQ CK C8
+H9 C2 HT HA
+D3 DA D5 DJ
+C3 DK D8 S3
+ST DT S4 S6
+C4 D9 H3 S8
+H5 D7 HK CT
+C7 CA S7 C6
+SQ S5 SJ SA
+CJ C9 SK S9
+*
+
+[Event "BBO2-2015WBTC-BB"]
+[Site "F4"]
+[Board "22"]
+[West "SYLVAN"]
+[North "KALITA"]
+[East "WRANG|"]
+[South "NOWOSADZKI"]
+[Room "Closed"]
+[Scoring "IMP"]
+[Vulnerable "EW"]
+[Dealer "E"]
+[Deal "E:A9863.AJ6.QJ.T86 QT.9852.32.J7543 52.7.AKT974.AQ92 KJ74.KQT43.865.K"]
+{
+                   Nord
+                   RV74
+                   RDX43
+                   865
+                   R
+  Ouest                            Est
+  52                               A9863
+  7                                AV6
+  ARX974                           DV
+  AD92                             X86
+                   Sud
+                   DX
+                   9852
+                   32
+                   V7543
+}
+[Declarer "E"]
+[Contract "3NT"]
+[Result "11"]
+[Score "NS -660"]
+[Auction "E"]
+1S    Pass  2D    2H
+2NT   3H    Pass  Pass
+3NT   Pass  Pass  Pass
+[Play "S"]
+H8 H7 HQ H6
+H2 S2 H4 HJ
+C5 C2 CK CT
+*
+
+[Event "BBO2-2015WBTC-BB"]
+[Site "F4"]
+[Board "23"]
+[West "JASSEM"]
+[North "WARNE"]
+[East "MAZURKIEWI"]
+[South "BERGDAHL"]
+[Room "Open"]
+[Scoring "IMP"]
+[Vulnerable "All"]
+[Dealer "S"]
+[Deal "S:K762.74.QT9.AT53 95.9.K76.KJ98762 AT43.QJ853.A43.Q QJ8.AKT62.J852.4"]
+{
+                   Nord
+                   AX43
+                   DV853
+                   A43
+                   D
+  Ouest                            Est
+  95                               DV8
+  9                                ARX62
+  R76                              V852
+  RV98762                          4
+                   Sud
+                   R762
+                   74
+                   DX9
+                   AX53
+}
+[Declarer "S"]
+[Contract "3NT"]
+[Result "7"]
+[Score "NS -200"]
+[Auction "S"]
+Pass  3C    X     Pass
+3NT   Pass  Pass  Pass
+[Play "W"]
+S5 S3 SJ SK
+H9 HQ HK H7
+CK CQ C4 C5
+S9 SA S8 S2
+C6 H3 HT H4
+C2 H5 HA C3
+C7 S4 SQ S6
+C8 H8 H2 S7
+C9 HJ H6 CT
+DK D3 D2 DT
+*
+
+[Event "BBO2-2015WBTC-BB"]
+[Site "F4"]
+[Board "23"]
+[West "SYLVAN"]
+[North "KALITA"]
+[East "WRANG|"]
+[South "NOWOSADZKI"]
+[Room "Closed"]
+[Scoring "IMP"]
+[Vulnerable "All"]
+[Dealer "S"]
+[Deal "S:K762.74.QT9.AT53 95.9.K76.KJ98762 AT43.QJ853.A43.Q QJ8.AKT62.J852.4"]
+{
+                   Nord
+                   AX43
+                   DV853
+                   A43
+                   D
+  Ouest                            Est
+  95                               DV8
+  9                                ARX62
+  R76                              V852
+  RV98762                          4
+                   Sud
+                   R762
+                   74
+                   DX9
+                   AX53
+}
+[Declarer "S"]
+[Contract "4S"]
+[Result "9"]
+[Score "NS -100"]
+[Auction "S"]
+Pass  3C    X     Pass
+4S    Pass  Pass  Pass
+[Play "W"]
+H9 HQ HK H4
+C9 CQ C4 CA
+S5 SA S8 S2
+S9 S3 SJ SK
+C6 H3 HT H7
+C2 S4 SQ S6
+D7 D3 D2 DT
+C7 ST D5 C3
+C8 HJ HA C5
+*
+
+[Event "BBO2-2015WBTC-BB"]
+[Site "F4"]
+[Board "24"]
+[West "JASSEM"]
+[North "WARNE"]
+[East "MAZURKIEWI"]
+[South "BERGDAHL"]
+[Room "Open"]
+[Scoring "IMP"]
+[Vulnerable "None"]
+[Dealer "W"]
+[Deal "W:Q6.AJ32.KJ863.K2 987.Q9864.AT2.53 KT5.K.97.QJT8764 AJ432.T75.Q54.A9"]
+{
+                   Nord
+                   987
+                   D9864
+                   AX2
+                   53
+  Ouest                            Est
+  D6                               RX5
+  AV32                             R
+  RV863                            97
+  R2                               DVX8764
+                   Sud
+                   AV432
+                   X75
+                   D54
+                   A9
+}
+[Declarer "W"]
+[Contract "3NT"]
+[Result "7"]
+[Score "NS 100"]
+[Auction "W"]
+1NT   Pass  3NT   Pass
+Pass  Pass
+[Play "N"]
+H6 HK H7 H3
+C3 C4 C9 CK
+C5 CT CA C2
+H4 D7 HT HA
+S9 SK SA S6
+HQ C6 H5 HJ
+H9 C7 S4 H2
+H8 C8 S3 D3
+DA D9 D4 D6
+DT CJ DQ DK
+S7 S5 S2 SQ
+D2 CQ D5 DJ
+S8 ST SJ D8
+*
+
+[Event "BBO2-2015WBTC-BB"]
+[Site "F4"]
+[Board "24"]
+[West "SYLVAN"]
+[North "KALITA"]
+[East "WRANG|"]
+[South "NOWOSADZKI"]
+[Room "Closed"]
+[Scoring "IMP"]
+[Vulnerable "None"]
+[Dealer "W"]
+[Deal "W:Q6.AJ32.KJ863.K2 987.Q9864.AT2.53 KT5.K.97.QJT8764 AJ432.T75.Q54.A9"]
+{
+                   Nord
+                   987
+                   D9864
+                   AX2
+                   53
+  Ouest                            Est
+  D6                               RX5
+  AV32                             R
+  RV863                            97
+  R2                               DVX8764
+                   Sud
+                   AV432
+                   X75
+                   D54
+                   A9
+}
+[Declarer "W"]
+[Contract "3NT"]
+[Result "5"]
+[Score "NS 200"]
+[Auction "W"]
+1NT   Pass  3NT   Pass
+Pass  Pass
+[Play "N"]
+H4 HK H7 H3
+C5 C4 C9 CK
+C3 CQ CA C2
+H6 D9 HT HA
+S8 SK SA S6
+HQ C6 H5 HJ
+H9 C7 S4 H2
+H8 C8 S2 D3
+S7 S5 S3 SQ
+DA D7 D5 DK
+S9 ST SJ D6
+D2 CT D4 DJ
+DT CJ DQ D8
+*
+
+[Event "BBO2-2015WBTC-BB"]
+[Site "F4"]
+[Board "25"]
+[West "JASSEM"]
+[North "WARNE"]
+[East "MAZURKIEWI"]
+[South "BERGDAHL"]
+[Room "Open"]
+[Scoring "IMP"]
+[Vulnerable "EW"]
+[Dealer "N"]
+[Deal "N:A6542.J4.A53.AT3 QJT.AT52.J84.754 83.Q976.KQ9.KQJ8 K97.K83.T762.962"]
+{
+                   Nord
+                   A6542
+                   V4
+                   A53
+                   AX3
+  Ouest                            Est
+  R97                              DVX
+  R83                              AX52
+  X762                             V84
+  962                              754
+                   Sud
+                   83
+                   D976
+                   RD9
+                   RDV8
+}
+[Declarer "S"]
+[Contract "3NT"]
+[Result "9"]
+[Score "NS 400"]
+[Auction "N"]
+1S    Pass  1NT   Pass
+3C  =1=    Pass  3NT   Pass
+Pass  Pass
+[Note "1:5332 13-15"]
+[Play "W"]
+D2 D3 DJ DK
+H3 HJ HA H6
+DT DA D8 D9
+HK H4 H5 H9
+SK S2 SQ S3
+S7 SA SJ S8
+C6 CA C5 C8
+C2 C3 C4 CK
+C9 CT C7 CQ
+S9 S4 D4 CJ
+D6 D5 ST DQ
+H8 S5 H2 HQ
+D7 S6 HT H7
+*
+
+[Event "BBO2-2015WBTC-BB"]
+[Site "F4"]
+[Board "25"]
+[West "SYLVAN"]
+[North "KALITA"]
+[East "WRANG|"]
+[South "NOWOSADZKI"]
+[Room "Closed"]
+[Scoring "IMP"]
+[Vulnerable "EW"]
+[Dealer "N"]
+[Deal "N:A6542.J4.A53.AT3 QJT.AT52.J84.754 83.Q976.KQ9.KQJ8 K97.K83.T762.962"]
+{
+                   Nord
+                   A6542
+                   V4
+                   A53
+                   AX3
+  Ouest                            Est
+  R97                              DVX
+  R83                              AX52
+  X762                             V84
+  962                              754
+                   Sud
+                   83
+                   D976
+                   RD9
+                   RDV8
+}
+[Declarer "S"]
+[Contract "3NT"]
+[Result "10"]
+[Score "NS 430"]
+[Auction "N"]
+1S    Pass  2C    Pass
+2S    Pass  3NT   Pass
+Pass  Pass
+[Play "W"]
+H3 H4 HA H7
+HK HJ H2 H6
+H8 -  -  -
+*
+
+[Event "BBO2-2015WBTC-BB"]
+[Site "F4"]
+[Board "26"]
+[West "JASSEM"]
+[North "WARNE"]
+[East "MAZURKIEWI"]
+[South "BERGDAHL"]
+[Room "Open"]
+[Scoring "IMP"]
+[Vulnerable "All"]
+[Dealer "E"]
+[Deal "E:AJ83.A5.Q543.QT3 Q42.Q984.A86.AK7 T65.JT76.KT9.962 K97.K32.J72.J854"]
+{
+                   Nord
+                   R97
+                   R32
+                   V72
+                   V854
+  Ouest                            Est
+  X65                              AV83
+  VX76                             A5
+  RX9                              D543
+  962                              DX3
+                   Sud
+                   D42
+                   D984
+                   A86
+                   AR7
+}
+[Declarer "S"]
+[Contract "3NT"]
+[Result "7"]
+[Score "NS -200"]
+[Auction "E"]
+1C    X     Pass  1H
+Pass  2H    Pass  2S
+Pass  2NT   Pass  3NT
+Pass  Pass  Pass
+[Play "W"]
+C6 CJ CQ CA
+C2 C4 CT CK
+C9 C5 C3 C7
+S6 S7 S8 SQ
+H6 H2 H5 HQ
+HT H3 HA H9
+DK D2 D3 D6
+ST SK SA S2
+S5 S9 SJ S4
+D9 D7 S3 H4
+*
+
+[Event "BBO2-2015WBTC-BB"]
+[Site "F4"]
+[Board "26"]
+[West "SYLVAN"]
+[North "KALITA"]
+[East "WRANG|"]
+[South "NOWOSADZKI"]
+[Room "Closed"]
+[Scoring "IMP"]
+[Vulnerable "All"]
+[Dealer "E"]
+[Deal "E:AJ83.A5.Q543.QT3 Q42.Q984.A86.AK7 T65.JT76.KT9.962 K97.K32.J72.J854"]
+{
+                   Nord
+                   R97
+                   R32
+                   V72
+                   V854
+  Ouest                            Est
+  X65                              AV83
+  VX76                             A5
+  RX9                              D543
+  962                              DX3
+                   Sud
+                   D42
+                   D984
+                   A86
+                   AR7
+}
+[Declarer "N"]
+[Contract "3NT"]
+[Result "7"]
+[Score "NS -200"]
+[Auction "E"]
+1C    X     Pass  1NT
+Pass  2NT   Pass  3NT
+Pass  Pass  Pass
+[Play "E"]
+D4 D6 DK D2
+D3 D8 DT D7
+D5 DA D9 DJ
+C3 CA C6 C4
+CT CK C2 C5
+CQ C7 C9 CJ
+DQ H4 H6 H2
+HA H8 H7 H3
+H5 H9 HT HK
+*
+
+[Event "BBO2-2015WBTC-BB"]
+[Site "F4"]
+[Board "27"]
+[West "JASSEM"]
+[North "WARNE"]
+[East "MAZURKIEWI"]
+[South "BERGDAHL"]
+[Room "Open"]
+[Scoring "IMP"]
+[Vulnerable "None"]
+[Dealer "S"]
+[Deal "S:KJ432.KJ8.AJ82.4 986.9652.54.AQJ7 A75.AQT43.93.852 QT.7.KQT76.KT963"]
+{
+                   Nord
+                   A75
+                   ADX43
+                   93
+                   852
+  Ouest                            Est
+  986                              DX
+  9652                             7
+  54                               RDX76
+  ADV7                             RX963
+                   Sud
+                   RV432
+                   RV8
+                   AV82
+                   4
+}
+[Declarer "S"]
+[Contract "4H"]
+[Result "11"]
+[Score "NS 450"]
+[Auction "S"]
+1S    Pass  2D  =1=    X =2=
+3H    Pass  4H    Pass
+Pass  Pass
+[Note "1:!h"]
+[Note "2:!d"]
+[Play "W"]
+D4 D3 DQ DA
+CJ C2 C6 C4
+H5 H3 H7 H8
+S8 SA ST S2
+D5 D9 DK D2
+S6 S5 SQ SK
+*
+
+[Event "BBO2-2015WBTC-BB"]
+[Site "F4"]
+[Board "27"]
+[West "SYLVAN"]
+[North "KALITA"]
+[East "WRANG|"]
+[South "NOWOSADZKI"]
+[Room "Closed"]
+[Scoring "IMP"]
+[Vulnerable "None"]
+[Dealer "S"]
+[Deal "S:KJ432.KJ8.AJ82.4 986.9652.54.AQJ7 A75.AQT43.93.852 QT.7.KQT76.KT963"]
+{
+                   Nord
+                   A75
+                   ADX43
+                   93
+                   852
+  Ouest                            Est
+  986                              DX
+  9652                             7
+  54                               RDX76
+  ADV7                             RX963
+                   Sud
+                   RV432
+                   RV8
+                   AV82
+                   4
+}
+[Declarer "S"]
+[Contract "4S"]
+[Result "12"]
+[Score "NS 480"]
+[Auction "S"]
+1S    Pass  2NT   3D
+3H    Pass  4H    Pass
+4S    Pass  Pass  Pass
+[Play "W"]
+D5 D3 DQ DA
+S9 S5 ST SK
+S6 SA SQ S4
+*
+
+[Event "BBO2-2015WBTC-BB"]
+[Site "F4"]
+[Board "28"]
+[West "JASSEM"]
+[North "WARNE"]
+[East "MAZURKIEWI"]
+[South "BERGDAHL"]
+[Room "Open"]
+[Scoring "IMP"]
+[Vulnerable "NS"]
+[Dealer "W"]
+[Deal "W:J83.KJT53.KT.KQ4 K..AQ9764.AJ8732 AQ9764.9876.83.9 T52.AQ42.J52.T65"]
+{
+                   Nord
+                   R
+                   -
+                   AD9764
+                   AV8732
+  Ouest                            Est
+  V83                              AD9764
+  RVX53                            9876
+  RX                               83
+  RD4                              9
+                   Sud
+                   X52
+                   AD42
+                   V52
+                   X65
+}
+[Declarer "N"]
+[Contract "5DX"]
+[Result "10"]
+[Score "NS -200"]
+[Auction "W"]
+1H    2NT =1=    4H    Pass
+Pass  X     Pass  4NT
+X     Pass  Pass  XX =2=
+Pass  5D    Pass  Pass
+X     Pass  Pass  Pass
+[Note "1:minors"]
+[Note "2:again"]
+[Play "E"]
+SA S2 S8 SK
+C9 C5 CQ CA
+D3 D2 DT DA
+D8 D5 DK D9
+*
+
+[Event "BBO2-2015WBTC-BB"]
+[Site "F4"]
+[Board "28"]
+[West "SYLVAN"]
+[North "KALITA"]
+[East "WRANG|"]
+[South "NOWOSADZKI"]
+[Room "Closed"]
+[Scoring "IMP"]
+[Vulnerable "NS"]
+[Dealer "W"]
+[Deal "W:J83.KJT53.KT.KQ4 K..AQ9764.AJ8732 AQ9764.9876.83.9 T52.AQ42.J52.T65"]
+{
+                   Nord
+                   R
+                   -
+                   AD9764
+                   AV8732
+  Ouest                            Est
+  V83                              AD9764
+  RVX53                            9876
+  RX                               83
+  RD4                              9
+                   Sud
+                   X52
+                   AD42
+                   V52
+                   X65
+}
+[Declarer "W"]
+[Contract "4HX"]
+[Result "10"]
+[Score "NS -590"]
+[Auction "W"]
+1H    2NT   4H    Pass
+Pass  X     Pass  Pass
+Pass
+[Play "N"]
+CA C9 C6 C4
+SK SA S2 S3
+D4 S4 S5 SJ
+C2 D3 C5 CK
+C7 D8 CT CQ
+D6 H6 D2 DT
+C3 H7 HA H3
+DA H8 D5 DK
+C8 H9 H2 H5
+D7 SQ ST S8
+-  S9 -  -
+*
+
+[Event "BBO2-2015WBTC-BB"]
+[Site "F4"]
+[Board "29"]
+[West "JASSEM"]
+[North "WARNE"]
+[East "MAZURKIEWI"]
+[South "BERGDAHL"]
+[Room "Open"]
+[Scoring "IMP"]
+[Vulnerable "All"]
+[Dealer "N"]
+[Deal "N:A94.AJ98.J8.T876 T82.KQ43.KT94.53 K53.T7.A7532.KQ9 QJ76.652.Q6.AJ42"]
+{
+                   Nord
+                   A94
+                   AV98
+                   V8
+                   X876
+  Ouest                            Est
+  DV76                             X82
+  652                              RD43
+  D6                               RX94
+  AV42                             53
+                   Sud
+                   R53
+                   X7
+                   A7532
+                   RD9
+}
+[Declarer "S"]
+[Contract "2NT"]
+[Result "4"]
+[Score "NS -400"]
+[Auction "N"]
+Pass  Pass  1D    Pass
+1H    Pass  1NT   Pass
+2NT   Pass  Pass  Pass
+[Play "W"]
+SQ SA S8 S5
+CA C6 C3 CQ
+S6 S4 ST SK
+H6 H8 HQ H7
+SJ S9 S2 S3
+S7 D8 C5 D2
+DQ DJ D4 D3
+D6 H9 D9 DA
+*
+
+[Event "BBO2-2015WBTC-BB"]
+[Site "F4"]
+[Board "29"]
+[West "SYLVAN"]
+[North "KALITA"]
+[East "WRANG|"]
+[South "NOWOSADZKI"]
+[Room "Closed"]
+[Scoring "IMP"]
+[Vulnerable "All"]
+[Dealer "N"]
+[Deal "N:A94.AJ98.J8.T876 T82.KQ43.KT94.53 K53.T7.A7532.KQ9 QJ76.652.Q6.AJ42"]
+{
+                   Nord
+                   A94
+                   AV98
+                   V8
+                   X876
+  Ouest                            Est
+  DV76                             X82
+  652                              RD43
+  D6                               RX94
+  AV42                             53
+                   Sud
+                   R53
+                   X7
+                   A7532
+                   RD9
+}
+[Declarer "S"]
+[Contract "1NT"]
+[Result "6"]
+[Score "NS -100"]
+[Auction "N"]
+Pass  Pass  1D    Pass
+1H    Pass  1NT   Pass
+Pass  Pass
+[Play "W"]
+SQ S4 S2 S5
+S6 S9 ST SK
+H6 H8 HQ H7
+S7 SA S8 S3
+CA C6 C3 CK
+SJ D8 H3 D2
+DQ DJ D4 D3
+H5 HJ HK HT
+D6 H9 DK DA
+C2 C7 C5 CQ
+CJ C8 H4 C9
+C4 CT D9 D5
+H2 HA DT D7
+*
+
+[Event "BBO2-2015WBTC-BB"]
+[Site "F4"]
+[Board "30"]
+[West "JASSEM"]
+[North "WARNE"]
+[East "MAZURKIEWI"]
+[South "BERGDAHL"]
+[Room "Open"]
+[Scoring "IMP"]
+[Vulnerable "None"]
+[Dealer "E"]
+[Deal "E:J974.J94.9762.64 AK3.K.AJ53.AQJ32 Q85.A8763.KQ8.87 T62.QT52.T4.KT95"]
+{
+                   Nord
+                   X62
+                   DX52
+                   X4
+                   RX95
+  Ouest                            Est
+  D85                              V974
+  A8763                            V94
+  RD8                              9762
+  87                               64
+                   Sud
+                   AR3
+                   R
+                   AV53
+                   ADV32
+}
+[Declarer "N"]
+[Contract "3NT"]
+[Result "9"]
+[Score "NS 400"]
+[Auction "E"]
+Pass  1C    1H    Pass
+Pass  X     Pass  2C
+Pass  2H    Pass  2NT
+Pass  3NT   Pass  Pass
+Pass
+[Play "E"]
+H9 HK H7 H2
+C4 C2 C8 CT
+C6 C3 C7 CK
+S4 CJ S5 C9
+D2 CA H3 C5
+D6 CQ H8 H5
+S7 SA S8 S2
+S9 SK SQ S6
+-  DA -  -
+*
+
+[Event "BBO2-2015WBTC-BB"]
+[Site "F4"]
+[Board "30"]
+[West "SYLVAN"]
+[North "KALITA"]
+[East "WRANG|"]
+[South "NOWOSADZKI"]
+[Room "Closed"]
+[Scoring "IMP"]
+[Vulnerable "None"]
+[Dealer "E"]
+[Deal "E:J974.J94.9762.64 AK3.K.AJ53.AQJ32 Q85.A8763.KQ8.87 T62.QT52.T4.KT95"]
+{
+                   Nord
+                   X62
+                   DX52
+                   X4
+                   RX95
+  Ouest                            Est
+  D85                              V974
+  A8763                            V94
+  RD8                              9762
+  87                               64
+                   Sud
+                   AR3
+                   R
+                   AV53
+                   ADV32
+}
+[Declarer "S"]
+[Contract "3NT"]
+[Result "10"]
+[Score "NS 430"]
+[Auction "E"]
+Pass  2C    Pass  2D
+Pass  2NT   Pass  3C
+Pass  3H    Pass  3S
+Pass  3NT   Pass  Pass
+Pass
+[Play "W"]
+H3 H2 H9 HK
+C7 C5 C4 CQ
+C8 C9 C6 C3
+H6 CT S7 C2
+H7 CK D7 CA
+H8 S2 H4 CJ
+DQ D4 D2 D3
+HA H5 HJ S3
+S5 S6 S9 SA
+DK DT D6 D5
+*
+
+[Event "BBO2-2015WBTC-BB"]
+[Site "F4"]
+[Board "31"]
+[West "JASSEM"]
+[North "WARNE"]
+[East "MAZURKIEWI"]
+[South "BERGDAHL"]
+[Room "Open"]
+[Scoring "IMP"]
+[Vulnerable "NS"]
+[Dealer "S"]
+[Deal "S:3.AJT8.AQ74.AJ93 J972.Q97632.98.Q AKQT64..T65.K754 85.K54.KJ32.T862"]
+{
+                   Nord
+                   ARDX64
+                   -
+                   X65
+                   R754
+  Ouest                            Est
+  V972                             85
+  D97632                           R54
+  98                               RV32
+  D                                X862
+                   Sud
+                   3
+                   AVX8
+                   AD74
+                   AV93
+}
+[Declarer "S"]
+[Contract "6C"]
+[Result "12"]
+[Score "NS 1370"]
+[Auction "S"]
+1C    2H    3D  =1=    4H
+X     Pass  5H    Pass
+6C    Pass  Pass  Pass
+[Note "1:!s"]
+[Play "W"]
+D8 D5 DJ DQ
+CQ C4 C2 CA
+S2 SA S5 S3
+S9 SK S8 H8
+-  S4 -  -
+*
+
+[Event "BBO2-2015WBTC-BB"]
+[Site "F4"]
+[Board "31"]
+[West "SYLVAN"]
+[North "KALITA"]
+[East "WRANG|"]
+[South "NOWOSADZKI"]
+[Room "Closed"]
+[Scoring "IMP"]
+[Vulnerable "NS"]
+[Dealer "S"]
+[Deal "S:3.AJT8.AQ74.AJ93 J972.Q97632.98.Q AKQT64..T65.K754 85.K54.KJ32.T862"]
+{
+                   Nord
+                   ARDX64
+                   -
+                   X65
+                   R754
+  Ouest                            Est
+  V972                             85
+  D97632                           R54
+  98                               RV32
+  D                                X862
+                   Sud
+                   3
+                   AVX8
+                   AD74
+                   AV93
+}
+[Declarer "S"]
+[Contract "6C"]
+[Result "12"]
+[Score "NS 1370"]
+[Auction "S"]
+6C    Pass  Pass  Pass
+[Play "W"]
+D9 -  -  -
+*
+
+[Event "BBO2-2015WBTC-BB"]
+[Site "F4"]
+[Board "32"]
+[West "JASSEM"]
+[North "WARNE"]
+[East "MAZURKIEWI"]
+[South "BERGDAHL"]
+[Room "Open"]
+[Scoring "IMP"]
+[Vulnerable "EW"]
+[Dealer "W"]
+[Deal "W:82.A63.8752.8543 A.KJT95.J643.976 Q95.Q742.AQ9.KQJ KJT7643.8.KT.AT2"]
+{
+                   Nord
+                   A
+                   RVX95
+                   V643
+                   976
+  Ouest                            Est
+  82                               D95
+  A63                              D742
+  8752                             AD9
+  8543                             RDV
+                   Sud
+                   RVX7643
+                   8
+                   RX
+                   AX2
+}
+[Declarer "S"]
+[Contract "4S"]
+[Result "8"]
+[Score "NS -100"]
+[Auction "W"]
+Pass  1H    1NT   4S
+Pass  Pass  Pass
+[Play "W"]
+D7 D3 DA DT
+C3 C6 CK CA
+S2 SA S5 S7
+D8 D4 D9 DK
+S8 H5 S9 SK
+D2 H9 SQ SJ
+C4 C7 CQ C2
+C5 C9 CJ CT
+*
+
+[Event "BBO2-2015WBTC-BB"]
+[Site "F4"]
+[Board "32"]
+[West "SYLVAN"]
+[North "KALITA"]
+[East "WRANG|"]
+[South "NOWOSADZKI"]
+[Room "Closed"]
+[Scoring "IMP"]
+[Vulnerable "EW"]
+[Dealer "W"]
+[Deal "W:82.A63.8752.8543 A.KJT95.J643.976 Q95.Q742.AQ9.KQJ KJT7643.8.KT.AT2"]
+{
+                   Nord
+                   A
+                   RVX95
+                   V643
+                   976
+  Ouest                            Est
+  82                               D95
+  A63                              D742
+  8752                             AD9
+  8543                             RDV
+                   Sud
+                   RVX7643
+                   8
+                   RX
+                   AX2
+}
+[Declarer "S"]
+[Contract "3S"]
+[Result "8"]
+[Score "NS -50"]
+[Auction "W"]
+Pass  Pass  1NT   3S
+Pass  Pass  Pass
+[Play "W"]
+D8 -  -  -
+*
